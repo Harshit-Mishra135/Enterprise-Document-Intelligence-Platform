@@ -1,0 +1,33 @@
+test_invalid_overlap_rejected (test_core.ChunkingTests.test_invalid_overlap_rejected) ... ok
+test_overlap_and_page_metadata (test_core.ChunkingTests.test_overlap_and_page_metadata) ... ok
+test_auth_failure_and_rate_limit_identifiers_are_hashed (test_core.DatabaseSecurityTests.test_auth_failure_and_rate_limit_identifiers_are_hashed) ... ok
+test_encrypted_message_fields_are_stored_encrypted_and_decrypted_on_read (test_core.DatabaseSecurityTests.test_encrypted_message_fields_are_stored_encrypted_and_decrypted_on_read) ... ok
+test_ingestion_events_store_only_outcomes_not_document_content (test_core.DatabaseSecurityTests.test_ingestion_events_store_only_outcomes_not_document_content) ... ok
+test_mfa_recovery_codes_are_hashed_one_time_and_revoked_on_reset (test_core.DatabaseSecurityTests.test_mfa_recovery_codes_are_hashed_one_time_and_revoked_on_reset) ... ok
+test_password_rotation_and_mfa_reset (test_core.DatabaseSecurityTests.test_password_rotation_and_mfa_reset) ... ok
+test_server_side_sessions_are_bound_to_user_csrf_and_revocable (test_core.DatabaseSecurityTests.test_server_side_sessions_are_bound_to_user_csrf_and_revocable) ... ok
+test_tenant_domain_private_acl_and_session_isolation (test_core.DatabaseSecurityTests.test_tenant_domain_private_acl_and_session_isolation) ... ok
+test_domain_detection (test_core.DomainTests.test_domain_detection) ... ok
+test_evidence_check_flags_unseen_number (test_core.DomainTests.test_evidence_check_flags_unseen_number) ... ok
+test_intent_and_negation (test_core.DomainTests.test_intent_and_negation) ... ok
+test_external_llm_is_blocked_without_explicit_data_processing_approval (test_core.LLMPrivacyTests.test_external_llm_is_blocked_without_explicit_data_processing_approval) ... ok
+test_local_llm_endpoint_does_not_require_external_provider_approval (test_core.LLMPrivacyTests.test_local_llm_endpoint_does_not_require_external_provider_approval) ... ok
+test_redaction_masks_labelled_ids_but_preserves_financial_amounts (test_core.PrivacyTests.test_redaction_masks_labelled_ids_but_preserves_financial_amounts) ... ok
+test_redacts_labelled_medical_and_financial_identifiers (test_core.PrivacyTests.test_redacts_labelled_medical_and_financial_identifiers) ... ok
+test_bm25_prefers_matching_document (test_core.RetrievalTests.test_bm25_prefers_matching_document) ... ok
+test_cited_chunk_returns_page_context_and_exact_evidence (test_core.RetrievalTests.test_cited_chunk_returns_page_context_and_exact_evidence) ... ok
+test_delete_vectors_never_falls_back_to_filename (test_core.RetrievalTests.test_delete_vectors_never_falls_back_to_filename) ... ok
+test_metrics (test_core.RetrievalTests.test_metrics) ... ok
+test_page_lookup_does_not_widen_scoped_request_to_filename (test_core.RetrievalTests.test_page_lookup_does_not_widen_scoped_request_to_filename) ... ok
+test_prompt_contains_citations_and_untrusted_evidence_boundary (test_core.RetrievalTests.test_prompt_contains_citations_and_untrusted_evidence_boundary) ... ok
+test_retrieval_preserves_coverage_and_requires_authorized_scope (test_core.RetrievalTests.test_retrieval_preserves_coverage_and_requires_authorized_scope) ... ok
+test_datetime_literal_becomes_text_expression (test_enterprise_extensions.PostgresSqlCompatibilityTests.test_datetime_literal_becomes_text_expression) ... ok
+test_datetime_parameter_becomes_text_expression (test_enterprise_extensions.PostgresSqlCompatibilityTests.test_datetime_parameter_becomes_text_expression) ... ok
+test_allow_list_only_and_key_normalisation (test_enterprise_extensions.RuntimeSecretTests.test_allow_list_only_and_key_normalisation) ... ok
+test_reject_empty_secret_values (test_enterprise_extensions.RuntimeSecretTests.test_reject_empty_secret_values) ... ok
+test_reject_non_object_payload (test_enterprise_extensions.RuntimeSecretTests.test_reject_non_object_payload) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 1.750s
+
+OK

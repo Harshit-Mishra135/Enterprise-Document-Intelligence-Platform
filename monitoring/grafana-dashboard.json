@@ -1,0 +1,19 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "graphTooltip": 1,
+  "panels": [
+    {"id":1,"title":"Indexed documents","type":"stat","gridPos":{"h":5,"w":6,"x":0,"y":0},"datasource":{"type":"prometheus","uid":"PROMETHEUS"},"targets":[{"expr":"docusense_documents_total","refId":"A"}]},
+    {"id":2,"title":"Queries in last 24 hours","type":"stat","gridPos":{"h":5,"w":6,"x":6,"y":0},"datasource":{"type":"prometheus","uid":"PROMETHEUS"},"targets":[{"expr":"docusense_queries_24h_total","refId":"A"}]},
+    {"id":3,"title":"Failed uploads in last 24 hours","type":"stat","gridPos":{"h":5,"w":6,"x":12,"y":0},"datasource":{"type":"prometheus","uid":"PROMETHEUS"},"targets":[{"expr":"docusense_failed_uploads_24h_total","refId":"A"}]},
+    {"id":4,"title":"Average query latency (24h, ms)","type":"timeseries","gridPos":{"h":8,"w":12,"x":0,"y":5},"datasource":{"type":"prometheus","uid":"PROMETHEUS"},"targets":[{"expr":"docusense_query_latency_ms_24h","refId":"A"}]}
+  ],
+  "refresh":"1m",
+  "schemaVersion":39,
+  "tags":["docusense","operations","security"],
+  "templating":{"list":[]},
+  "time":{"from":"now-24h","to":"now"},
+  "title":"DocuSense AI Operations",
+  "uid":"docusense-ops",
+  "version":1
+}

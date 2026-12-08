@@ -1,0 +1,476 @@
+{
+  "configuration": {
+    "python": "3.12.16",
+    "pymupdf": "1.26.6",
+    "chromadb": "1.5.9",
+    "flask": "3.1.3",
+    "embedding": "deterministic hashed-token 384-dimensional vectors, NOT Sentence Transformers",
+    "reranker": "disabled",
+    "generation": "local controlled response fixture, NOT a language model",
+    "data": "synthetic documents only",
+    "ocr": "Tesseract installed"
+  },
+  "checks": [
+    {
+      "name": "Unauthenticated document list denied",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Login with real password hash and session",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Mutation without CSRF denied",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Upload 10-page native PDF",
+      "passed": true,
+      "details": "{\"chunks_added\":10,\"document_id\":\"bcc72763-c8b5-47cf-98d0-0a530d7bc889\",\"document_type\":\"other\",\"domain\":\"general\",\"encrypted_at_rest\":false,\"file_size_bytes\":5056,\"filename\":\"supplier-contract.pdf\",\"pages_extracted\":10,\"pages_total\":10,\"status\":\"success\",\"summary_status\":\"not_ge"
+    },
+    {
+      "name": "Upload 50-page native PDF",
+      "passed": true,
+      "details": "{\"chunks_added\":50,\"document_id\":\"d3683d41-15b8-41b9-9a71-5266aa508e8c\",\"document_type\":\"other\",\"domain\":\"general\",\"encrypted_at_rest\":false,\"file_size_bytes\":24495,\"filename\":\"finance-policy.pdf\",\"pages_extracted\":50,\"pages_total\":50,\"status\":\"success\",\"summary_status\":\"not_gene"
+    },
+    {
+      "name": "Upload 100-page native PDF",
+      "passed": true,
+      "details": "{\"chunks_added\":100,\"document_id\":\"b06b8a12-be43-42f8-9b02-b4a0a8149da4\",\"document_type\":\"other\",\"domain\":\"general\",\"encrypted_at_rest\":false,\"file_size_bytes\":48548,\"filename\":\"operations-manual.pdf\",\"pages_extracted\":100,\"pages_total\":100,\"status\":\"success\",\"summary_status\":\"no"
+    },
+    {
+      "name": "Scanned PDF upload and OCR",
+      "passed": true,
+      "details": "{\"chunks_added\":1,\"document_id\":\"1b983142-00a1-4dd2-9fc2-1a0c764bf22e\",\"document_type\":\"other\",\"domain\":\"general\",\"encrypted_at_rest\":false,\"file_size_bytes\":3123509,\"filename\":\"scanned-policy.pdf\",\"pages_extracted\":1,\"pages_total\":1,\"status\":\"success\",\"summary_status\":\"not_generated\",\"timings_ms\":{"
+    },
+    {
+      "name": "Scanned page used Tesseract OCR",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Private record uploaded",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Duplicate rejected without reindexing",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Invalid PDF signature rejected",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Read-only auditor cannot upload",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Other tenant document list is empty",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Scope resolver uses authorised corpus",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Evaluation refuses cross-tenant corpus",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Retrieval fails closed without corpus",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Nonstream query with fixture response",
+      "passed": true,
+      "details": "{\"answer\":\"Offline verification fixture (not an LLM): Orchid equipment warranty is thirty months. Service renewal requires written notice. [C1]\",\"citations\":[{\"chunk_id\":\"bcc72763-c8b5-47cf-98d0-0a530d7bc889_p3_c0\",\"citation_id\":\"C1\",\"document_id\":\"bcc72763-c8b5-47cf-98d0-0a530d7bc889\",\"page\":3,\"sou"
+    },
+    {
+      "name": "Streaming query completes and stores interaction",
+      "passed": true,
+      "details": {
+        "done": true,
+        "sources": [
+          "finance-policy.pdf - Page 44",
+          "supplier-contract.pdf - Page 3",
+          "operations-manual.pdf - Page 88",
+          "scanned-policy.pdf - Page 1",
+          "finance-policy.pdf - Page 21",
+          "finance-policy.pdf - Page 1",
+          "supplier-contract.pdf - Page 1",
+          "supplier-contract.pdf - Page 2"
+        ],
+        "source_details": [
+          {
+            "citation_id": "C1",
+            "source": "finance-policy.pdf",
+            "page": 44,
+            "document_id": "d3683d41-15b8-41b9-9a71-5266aa508e8c",
+            "version": "synthetic-1",
+            "chunk_id": "d3683d41-15b8-41b9-9a71-5266aa508e8c_p44_c0",
+            "text": "Ledger approval requires two finance reviewers. Service renewal requires budget review."
+          },
+          {
+            "citation_id": "C2",
+            "source": "supplier-contract.pdf",
+            "page": 3,
+            "document_id": "bcc72763-c8b5-47cf-98d0-0a530d7bc889",
+            "version": "synthetic-1",
+            "chunk_id": "bcc72763-c8b5-47cf-98d0-0a530d7bc889_p3_c0",
+            "text": "Orchid equipment warranty is thirty months. Service renewal requires written notice."
+          },
+          {
+            "citation_id": "C3",
+            "source": "operations-manual.pdf",
+            "page": 88,
+            "document_id": "b06b8a12-be43-42f8-9b02-b4a0a8149da4",
+            "version": "synthetic-1",
+            "chunk_id": "b06b8a12-be43-42f8-9b02-b4a0a8149da4_p88_c0",
+            "text": "Emerald incident escalation threshold is four hours."
+          },
+          {
+            "citation_id": "C4",
+            "source": "scanned-policy.pdf",
+            "page": 1,
+            "document_id": "1b983142-00a1-4dd2-9fc2-1a0c764bf22e",
+            "version": "synthetic-1",
+            "chunk_id": "1b983142-00a1-4dd2-9fc2-1a0c764bf22e_p1_c0",
+            "text": "SCANNED POLICY Indigo archive retention period is seven years. Records must be reviewed annually."
+          },
+          {
+            "citation_id": "C5",
+            "source": "finance-policy.pdf",
+            "page": 21,
+            "document_id": "d3683d41-15b8-41b9-9a71-5266aa508e8c",
+            "version": "synthetic-1",
+            "chunk_id": "d3683d41-15b8-41b9-9a71-5266aa508e8c_p21_c0",
+            "text": "Cobalt quarterly allowance is 420 units. Finance reconciliation is scheduled monthly."
+          },
+          {
+            "citation_id": "C6",
+            "source": "finance-policy.pdf",
+            "page": 1,
+            "document_id": "d3683d41-15b8-41b9-9a71-5266aa508e8c",
+            "version": "synthetic-1",
+            "chunk_id": "d3683d41-15b8-41b9-9a71-5266aa508e8c_p1_c0",
+            "text": "Synthetic administrative record finance-policy.pdf page 1. Routine general operational notes. No speci"
+          },
+          {
+            "citation_id": "C7",
+            "source": "supplier-contract.pdf",
+            "page": 1,
+            "document_id": "bcc72763-c8b5-47cf-98d0-0a530d7bc889",
+            "version": "synthetic-1",
+            "chunk_id": "bcc72763-c8b5-47cf-98d0-0a530d7bc889_p1_c0",
+            "text": "Synthetic administrative record supplier-contract.pdf page 1. Routine general operational notes. No sp"
+          },
+          {
+            "citation_id": "C8",
+            "source": "supplier-contract.pdf",
+            "page": 2,
+            "document_id": "bcc72763-c8b5-47cf-98d0-0a530d7bc889",
+            "version": "synthetic-1",
+            "chunk_id": "bcc72763-c8b5-47cf-98d0-0a530d7bc889_p2_c0",
+            "text": "Synthetic administrative record supplier-contract.pdf page 2. Routine general operational notes. No sp"
+          }
+        ],
+        "citations": [
+          {
+            "citation_id": "C1",
+            "source": "finance-policy.pdf",
+            "page": 44,
+            "document_id": "d3683d41-15b8-41b9-9a71-5266aa508e8c",
+            "version": "synthetic-1",
+            "chunk_id": "d3683d41-15b8-41b9-9a71-5266aa508e8c_p44_c0",
+            "text": "Ledger approval requires two finance reviewers. Service renewal requires budget review."
+          },
+          {
+            "citation_id": "C2",
+            "source": "supplier-contract.pdf",
+            "page": 3,
+            "document_id": "bcc72763-c8b5-47cf-98d0-0a530d7bc889",
+            "version": "synthetic-1",
+            "chunk_id": "bcc72763-c8b5-47cf-98d0-0a530d7bc889_p3_c0",
+            "text": "Orchid equipment warranty is thirty months. Service renewal requires written notice."
+          },
+          {
+            "citation_id": "C3",
+            "source": "operations-manual.pdf",
+            "page": 88,
+            "document_id": "b06b8a12-be43-42f8-9b02-b4a0a8149da4",
+            "version": "synthetic-1",
+            "chunk_id": "b06b8a12-be43-42f8-9b02-b4a0a8149da4_p88_c0",
+            "text": "Emerald incident escalation threshold is four hours."
+          },
+          {
+            "citation_id": "C4",
+            "source": "scanned-policy.pdf",
+            "page": 1,
+            "document_id": "1b983142-00a1-4dd2-9fc2-1a0c764bf22e",
+            "version": "synthetic-1",
+            "chunk_id": "1b983142-00a1-4dd2-9fc2-1a0c764bf22e_p1_c0",
+            "text": "SCANNED POLICY Indigo archive retention period is seven years. Records must be reviewed annually."
+          },
+          {
+            "citation_id": "C5",
+            "source": "finance-policy.pdf",
+            "page": 21,
+            "document_id": "d3683d41-15b8-41b9-9a71-5266aa508e8c",
+            "version": "synthetic-1",
+            "chunk_id": "d3683d41-15b8-41b9-9a71-5266aa508e8c_p21_c0",
+            "text": "Cobalt quarterly allowance is 420 units. Finance reconciliation is scheduled monthly."
+          },
+          {
+            "citation_id": "C6",
+            "source": "finance-policy.pdf",
+            "page": 1,
+            "document_id": "d3683d41-15b8-41b9-9a71-5266aa508e8c",
+            "version": "synthetic-1",
+            "chunk_id": "d3683d41-15b8-41b9-9a71-5266aa508e8c_p1_c0",
+            "text": "Synthetic administrative record finance-policy.pdf page 1. Routine general operational notes. No speci"
+          },
+          {
+            "citation_id": "C7",
+            "source": "supplier-contract.pdf",
+            "page": 1,
+            "document_id": "bcc72763-c8b5-47cf-98d0-0a530d7bc889",
+            "version": "synthetic-1",
+            "chunk_id": "bcc72763-c8b5-47cf-98d0-0a530d7bc889_p1_c0",
+            "text": "Synthetic administrative record supplier-contract.pdf page 1. Routine general operational notes. No sp"
+          },
+          {
+            "citation_id": "C8",
+            "source": "supplier-contract.pdf",
+            "page": 2,
+            "document_id": "bcc72763-c8b5-47cf-98d0-0a530d7bc889",
+            "version": "synthetic-1",
+            "chunk_id": "bcc72763-c8b5-47cf-98d0-0a530d7bc889_p2_c0",
+            "text": "Synthetic administrative record supplier-contract.pdf page 2. Routine general operational notes. No sp"
+          }
+        ],
+        "documents_considered": [
+          "finance-policy.pdf",
+          "operations-manual.pdf",
+          "scanned-policy.pdf",
+          "supplier-contract.pdf"
+        ],
+        "evidence_check": {
+          "method": "heuristic_term_overlap_not_entailment",
+          "claims": [
+            {
+              "claim": "Offline verification fixture (not an LLM): Ledger approval requires two finance reviewers.",
+              "status": "matched_terms",
+              "term_overlap": 0.6,
+              "matched_source": {
+                "source": "finance-policy.pdf",
+                "page": 44
+              }
+            },
+            {
+              "claim": "Service renewal requires budget review.",
+              "status": "matched_terms",
+              "term_overlap": 1.0,
+              "matched_source": {
+                "source": "finance-policy.pdf",
+                "page": 44
+              }
+            },
+            {
+              "claim": "[C1]",
+              "status": "needs_review",
+              "term_overlap": 0.0,
+              "matched_source": null
+            }
+          ],
+          "claims_needing_review": 1,
+          "unsupported_numeric_tokens": [],
+          "warning": "This is an automated screening heuristic, not a guarantee that a claim is true or supported."
+        },
+        "confidence": null,
+        "confidence_note": "Not calibrated; no probability of correctness is claimed.",
+        "latency_ms": 17.82,
+        "timings_ms": {
+          "dense_query_ms": 7.96,
+          "lexical_fetch_and_bm25_ms": 6.47,
+          "retrieval_and_context_ms": 15.91,
+          "time_to_first_token_ms": 0.4,
+          "generation_ms": 0.55
+        },
+        "domain": "general",
+        "intent": "fact_lookup",
+        "session_id": "efb4c7d3-dce5-408d-96a2-62e0b88644d1"
+      }
+    },
+    {
+      "name": "Cross-tenant selected document denied",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Cross-tenant source citation denied",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Private citation denied to same-tenant auditor",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Citation provenance matches inspected page",
+      "passed": true,
+      "details": {
+        "valid": 192,
+        "total": 192
+      }
+    },
+    {
+      "name": "Cross-document retrieval returns both relevant source documents",
+      "passed": true,
+      "details": [
+        "finance-policy.pdf",
+        "operations-manual.pdf",
+        "scanned-policy.pdf",
+        "supplier-contract.pdf"
+      ]
+    },
+    {
+      "name": "Analytics endpoint returns data",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "upload": [
+    {
+      "name": "supplier-contract.pdf",
+      "chunks_added": 10,
+      "pages_total": 10,
+      "timings_ms": {
+        "chunk_ms": 0.02,
+        "embedding_and_vector_upsert_ms": 11.48,
+        "extract_including_ocr_ms": 24.56,
+        "summary_attempt_ms": 2.51,
+        "total_before_audit_ms": 40.33
+      },
+      "wall_ms": 45.84
+    },
+    {
+      "name": "finance-policy.pdf",
+      "chunks_added": 50,
+      "pages_total": 50,
+      "timings_ms": {
+        "chunk_ms": 0.05,
+        "embedding_and_vector_upsert_ms": 28.35,
+        "extract_including_ocr_ms": 84.95,
+        "summary_attempt_ms": 0.78,
+        "total_before_audit_ms": 116.26
+      },
+      "wall_ms": 120.76
+    },
+    {
+      "name": "operations-manual.pdf",
+      "chunks_added": 100,
+      "pages_total": 100,
+      "timings_ms": {
+        "chunk_ms": 0.1,
+        "embedding_and_vector_upsert_ms": 46.84,
+        "extract_including_ocr_ms": 176.44,
+        "summary_attempt_ms": 2.03,
+        "total_before_audit_ms": 227.4
+      },
+      "wall_ms": 233.14
+    },
+    {
+      "name": "scanned-policy.pdf",
+      "chunks_added": 1,
+      "pages_total": 1,
+      "timings_ms": {
+        "chunk_ms": 0.01,
+        "embedding_and_vector_upsert_ms": 8.65,
+        "extract_including_ocr_ms": 588.35,
+        "summary_attempt_ms": 0.14,
+        "total_before_audit_ms": 603.0
+      },
+      "wall_ms": 611.94
+    }
+  ],
+  "ocr": {
+    "method": "tesseract_ocr",
+    "expected_words": 14,
+    "matched_words": 14,
+    "extracted_words": 14,
+    "text": "SCANNED POLICY\nIndigo archive retention period is seven years.\nRecords must be reviewed annually."
+  },
+  "retrieval": {
+    "queries_evaluated": 8,
+    "k": 5,
+    "mean_metrics": {
+      "recall@5": 1.0,
+      "precision@5": 0.225,
+      "mrr": 1.0,
+      "ndcg@5": 1.0
+    },
+    "retrieval_ms": {
+      "mean": 18.83,
+      "median": 18.85
+    }
+  },
+  "retrieval_repeat": {
+    "queries": 24,
+    "median_ms": 17.21,
+    "mean_ms": 18.08,
+    "p95_ms": 22.33,
+    "hit_rate_at_5": 1.0
+  },
+  "citations": {
+    "valid": 192,
+    "total": 192
+  },
+  "cross_docs": [
+    "finance-policy.pdf",
+    "operations-manual.pdf",
+    "scanned-policy.pdf",
+    "supplier-contract.pdf"
+  ],
+  "query_fixture": {
+    "nonstream_ms": 18.21,
+    "nonstream_stages": {
+      "dense_query_ms": 8.3,
+      "generation_ms": 0.49,
+      "lexical_fetch_and_bm25_ms": 7.27,
+      "retrieval_and_context_ms": 16.8
+    },
+    "stream_ms": 17.82,
+    "stream_stages": {
+      "dense_query_ms": 7.96,
+      "lexical_fetch_and_bm25_ms": 6.47,
+      "retrieval_and_context_ms": 15.91,
+      "time_to_first_token_ms": 0.4,
+      "generation_ms": 0.55
+    }
+  },
+  "browser": {
+    "status": "passed",
+    "browser_upload": "one extra synthetic one-page PDF uploaded through the live web UI after benchmark",
+    "captures": [
+      "live-login.png",
+      "live-workspace.png",
+      "live-query.png",
+      "live-citation.png",
+      "live-library.png",
+      "live-analytics.png",
+      "live-settings.png"
+    ]
+  }
+}

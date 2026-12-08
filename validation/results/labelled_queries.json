@@ -1,0 +1,59 @@
+[
+  {
+    "query": "Orchid equipment warranty",
+    "domain": "general",
+    "relevant_chunk_ids": [
+      "bcc72763-c8b5-47cf-98d0-0a530d7bc889_p3_c0"
+    ]
+  },
+  {
+    "query": "Supplier dispute Jaipur arbitration",
+    "domain": "general",
+    "relevant_chunk_ids": [
+      "bcc72763-c8b5-47cf-98d0-0a530d7bc889_p9_c0"
+    ]
+  },
+  {
+    "query": "Cobalt quarterly allowance",
+    "domain": "general",
+    "relevant_chunk_ids": [
+      "d3683d41-15b8-41b9-9a71-5266aa508e8c_p21_c0"
+    ]
+  },
+  {
+    "query": "Ledger approval finance reviewers",
+    "domain": "general",
+    "relevant_chunk_ids": [
+      "d3683d41-15b8-41b9-9a71-5266aa508e8c_p44_c0"
+    ]
+  },
+  {
+    "query": "Saffron instrument calibration interval",
+    "domain": "general",
+    "relevant_chunk_ids": [
+      "b06b8a12-be43-42f8-9b02-b4a0a8149da4_p37_c0"
+    ]
+  },
+  {
+    "query": "Emerald incident escalation threshold",
+    "domain": "general",
+    "relevant_chunk_ids": [
+      "b06b8a12-be43-42f8-9b02-b4a0a8149da4_p88_c0"
+    ]
+  },
+  {
+    "query": "Indigo archive retention years",
+    "domain": "general",
+    "relevant_chunk_ids": [
+      "1b983142-00a1-4dd2-9fc2-1a0c764bf22e_p1_c0"
+    ]
+  },
+  {
+    "query": "Service renewal requirements",
+    "domain": "general",
+    "relevant_chunk_ids": [
+      "bcc72763-c8b5-47cf-98d0-0a530d7bc889_p3_c0",
+      "d3683d41-15b8-41b9-9a71-5266aa508e8c_p44_c0"
+    ]
+  }
+]

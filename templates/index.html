@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="csrf-token" content="{{ csrf_token|e }}">
+  <meta name="description" content="DocuSense AI — evidence-led document intelligence for finance, healthcare and enterprise knowledge.">
+  <title>DocuSense AI — Document Intelligence</title>
+  <script src="https://unpkg.com/lucide@0.468.0"></script>
+  <style nonce="{{ csp_nonce }}">
+    :root {
+      color-scheme: dark;
+      --bg: #090d18;
+      --panel: #0e1423;
+      --panel-2: #111a2c;
+      --panel-3: #151f34;
+      --line: rgba(159, 177, 216, .12);
+      --line-strong: rgba(159, 177, 216, .2);
+      --text: #edf3ff;
+      --muted: #96a4bd;
+      --muted-2: #6d7b96;
+      --blue: #6e9cff;
+      --blue-2: #8e7cff;
+      --cyan: #64d8e8;
+      --green: #4bd5a0;
+      --amber: #f3c875;
+      --danger: #ff7e8a;
+      --shadow: 0 22px 70px rgba(0,0,0,.32);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    /* Browser-level deterrents only; OS screenshots cannot be reliably blocked by a web page. */
+    body.secure-view, body.secure-view * { -webkit-user-select:none; user-select:none; }
+    input, textarea, select, [contenteditable="true"] { -webkit-user-select:text !important; user-select:text !important; }
+    #privacyShield { display:none; position:fixed; inset:0; z-index:99999; align-items:center; justify-content:center; text-align:center; padding:32px; background:#070b14; color:#edf3ff; }
+    #privacyShield.visible { display:flex; }
+    #privacyShield .shield-card { max-width:430px; border:1px solid rgba(143,170,230,.25); background:#111a2b; border-radius:20px; padding:30px; box-shadow:0 25px 90px #0009; }
+    #securityWatermark { position:fixed; inset:0; z-index:8; pointer-events:none; opacity:.055; overflow:hidden; font:700 12px Manrope,sans-serif; letter-spacing:2px; color:#fff; display:flex; align-items:center; justify-content:center; transform:rotate(-24deg); white-space:nowrap; }
+    @media print { html,body { background:#fff !important; } body * { visibility:hidden !important; } body:after { content:"Printing is disabled for protected DocuSense workspace content."; visibility:visible !important; position:fixed; inset:35% 8% auto; color:#111; font:700 18px sans-serif; text-align:center; } }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; }
+    body { min-height: 100vh; overflow: hidden; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    ::selection { background: rgba(110,156,255,.32); }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-thumb { background: rgba(151,170,207,.2); border-radius: 20px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    .app-shell { display: grid; grid-template-columns: 268px minmax(0,1fr); height: 100vh; min-height: 0; overflow: hidden; background: radial-gradient(ellipse at 78% -20%, rgba(73,102,192,.14), transparent 38%), var(--bg); }
+    .sidebar { display: flex; flex-direction: column; min-width: 0; background: rgba(11,16,29,.96); border-right: 1px solid var(--line); z-index: 30; min-height: 0; }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 22px 19px 20px; border-bottom: 1px solid var(--line); }
+    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 13px; color: white; background: linear-gradient(140deg,#5f9cff,#846bff 65%,#55d2df); box-shadow: 0 8px 26px rgba(91,130,255,.26); position: relative; overflow: hidden; }
+    .brand-mark:after { content:""; position:absolute; width:26px; height:70px; background:rgba(255,255,255,.18); transform:rotate(38deg); left:-36px; animation: sheen 5s ease-in-out infinite; }
+    .brand-name { font: 800 15px Manrope,sans-serif; letter-spacing: -.35px; }
+    .brand-sub { color: #8da5d7; font: 600 9px 'DM Sans',sans-serif; letter-spacing: 1.8px; text-transform: uppercase; margin-top: 3px; }
+    .sidebar-scroll { min-height: 0; overflow: auto; padding: 17px 13px; flex: 1; }
+    .side-label { color: #62718e; font-size: 9px; font-weight: 700; letter-spacing: 1.65px; text-transform: uppercase; padding: 0 10px; margin: 17px 0 9px; }
+    .side-label:first-child { margin-top: 1px; }
+    .nav-btn { width: 100%; border: 1px solid transparent; background: transparent; color: #9aa8c1; display: flex; gap: 11px; align-items: center; padding: 11px 12px; border-radius: 12px; text-align: left; font-size: 12px; font-weight: 600; transition: .2s ease; }
+    .nav-btn svg { width: 16px; height: 16px; color: #7182a3; }
+    .nav-btn:hover { background: rgba(255,255,255,.035); color: var(--text); }
+    .nav-btn.active { color: #eaf1ff; border-color: rgba(110,156,255,.18); background: linear-gradient(90deg,rgba(90,132,226,.17),rgba(129,112,255,.07)); box-shadow: inset 2px 0 #75a1ff; }
+    .nav-btn.active svg { color: #8eb0ff; }
+    .nav-count { margin-left: auto; color: #7e91b6; font: 600 10px 'DM Sans',sans-serif; }
+    .new-chat { width: 100%; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 11px 13px; border: 1px solid rgba(125,158,255,.32); border-radius: 12px; color: white; font-size: 12px; font-weight: 700; background: linear-gradient(110deg,#4e7de0,#6b69d8); box-shadow: 0 9px 24px rgba(72,101,208,.2); transition: transform .2s, box-shadow .2s; }
+    .new-chat:hover { transform: translateY(-1px); box-shadow: 0 13px 29px rgba(72,101,208,.29); }
+    .scope-card { margin: 9px 2px 0; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.022); }
+    .scope-head { display:flex; align-items:center; justify-content:space-between; margin-bottom: 9px; }
+    .scope-head span { color:#aab7ce; font-size:10px; font-weight:700; letter-spacing:.4px; }
+    .tiny-btn { border:0; background:transparent; color:#8191b0; padding:4px; display:inline-flex; border-radius:7px; }
+    .tiny-btn:hover { color:white; background:rgba(255,255,255,.07); }
+    .doc-scope-list { display:flex; flex-direction:column; gap:4px; max-height:235px; overflow:auto; }
+    .scope-empty { padding: 12px 4px; color:#74839e; font-size:10px; line-height:1.55; text-align:center; }
+    .scope-row { display:flex; align-items:center; gap:8px; padding:7px 7px; min-width:0; border-radius:8px; color:#aab6cc; font-size:10px; }
+    .scope-row:hover { background:rgba(255,255,255,.04); }
+    .scope-row input { accent-color:#7e9fff; flex:none; }
+    .scope-file { width:14px; height:14px; color:#7fa5f6; flex:none; }
+    .scope-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1; }
+    .scope-footer { color:#6e7e9d; font-size:9px; margin-top:8px; line-height:1.45; }
+    .sidebar-bottom { border-top:1px solid var(--line); padding:13px 15px 15px; }
+    .system-line { display:flex; align-items:center; gap:8px; color:#9cabc3; font-size:10px; }
+    .pulse-dot { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 0 4px rgba(75,213,160,.1); animation:pulse 2s ease-out infinite; }
+    .side-footnote { color:#5f6d87; font-size:9px; line-height:1.55; margin:9px 0 0 15px; }
+
+    .main-area { min-width:0; min-height:0; display:flex; flex-direction:column; position:relative; }
+    .topbar { height:67px; min-height:67px; padding:0 27px; display:flex; align-items:center; justify-content:space-between; gap:14px; border-bottom:1px solid var(--line); background:rgba(9,13,24,.74); backdrop-filter:blur(18px); z-index:10; }
+    .topbar-left { display:flex; align-items:center; gap:11px; min-width:0; }
+    .mobile-menu { display:none; }
+    .crumb { color:#71809b; font-size:10px; }
+    .crumb strong { color:#d8e2f5; font-size:11px; font-weight:700; }
+    .topbar-right { display:flex; align-items:center; gap:9px; }
+    .status-pill { display:inline-flex; align-items:center; gap:7px; border:1px solid rgba(75,213,160,.16); background:rgba(75,213,160,.07); color:#7de0b7; border-radius:30px; padding:7px 10px; font-size:10px; font-weight:700; white-space:nowrap; }
+    .status-pill.offline { border-color:rgba(255,126,138,.22); background:rgba(255,126,138,.07); color:#ff9ba4; }
+    .select-wrap { position:relative; }
+    .top-select { background:#111a2b; color:#cbd7eb; border:1px solid var(--line-strong); border-radius:10px; padding:8px 30px 8px 10px; font-size:10px; outline:none; min-width:112px; }
+    .icon-btn { width:34px; height:34px; border:1px solid var(--line); color:#97a7c3; background:rgba(255,255,255,.025); display:grid; place-items:center; border-radius:10px; transition:.18s; }
+    .icon-btn:hover { background:rgba(255,255,255,.07); color:white; border-color:var(--line-strong); }
+    .profile-dot { width:32px; height:32px; border-radius:50%; display:grid; place-items:center; color:#d9e6ff; font:800 10px Manrope,sans-serif; background:linear-gradient(135deg,#385c9e,#7768ba); border:1px solid rgba(255,255,255,.2); }
+
+    .main-scroll { min-height:0; overflow:auto; flex:1; padding:22px 28px 30px; }
+    .content-width { max-width:1500px; margin:0 auto; }
+    .page-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:18px; }
+    .eyebrow { color:#8da8e8; font:700 9px 'DM Sans',sans-serif; text-transform:uppercase; letter-spacing:1.7px; margin-bottom:7px; }
+    h1,h2,h3,p { margin-top:0; }
+    .page-title { font:800 clamp(20px,2vw,27px) Manrope,sans-serif; letter-spacing:-.85px; margin:0; color:#f1f5ff; }
+    .page-description { color:#8b9ab4; font-size:11px; margin:7px 0 0; }
+    .heading-actions { display:flex; align-items:center; gap:8px; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:9px 12px; border-radius:10px; border:1px solid var(--line-strong); color:#cbd7eb; background:rgba(255,255,255,.035); font-size:10px; font-weight:700; transition:.18s ease; }
+    .btn svg { width:14px; height:14px; }
+    .btn:hover { transform:translateY(-1px); background:rgba(255,255,255,.075); color:white; }
+    .btn-primary { color:white; background:linear-gradient(110deg,#527fe2,#746bda); border-color:rgba(137,164,255,.35); box-shadow:0 8px 21px rgba(74,105,207,.16); }
+    .btn-primary:hover { background:linear-gradient(110deg,#6390f0,#8279e8); }
+    .btn-quiet { background:transparent; }
+    .btn-danger { color:#ffa1a9; border-color:rgba(255,126,138,.2); background:rgba(255,126,138,.05); }
+    .metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:11px; margin-bottom:17px; }
+    .metric-card { min-width:0; border:1px solid var(--line); border-radius:14px; padding:13px 14px; background:linear-gradient(145deg,rgba(19,29,49,.86),rgba(13,20,34,.8)); position:relative; overflow:hidden; }
+    .metric-card:after { content:""; position:absolute; inset:auto -22px -43px auto; width:90px; height:90px; border-radius:50%; background:var(--metric-glow,rgba(105,147,255,.08)); filter:blur(22px); }
+    .metric-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .metric-label { color:#8494af; font-size:9px; letter-spacing:.8px; text-transform:uppercase; font-weight:700; }
+    .metric-icon { width:27px; height:27px; border-radius:9px; display:grid; place-items:center; background:rgba(111,152,255,.1); color:#8eaeff; }
+    .metric-icon svg { width:14px; height:14px; }
+    .metric-number { color:#eff4ff; font:800 20px Manrope,sans-serif; letter-spacing:-.5px; margin-top:7px; }
+    .metric-foot { color:#6d7b96; font-size:9px; margin-top:2px; }
+    .view { display:none; animation:fadeUp .28s ease both; }
+    .view.active { display:block; }
+
+    .hero { min-height:195px; border:1px solid rgba(121,151,226,.18); border-radius:20px; background:linear-gradient(108deg,rgba(23,39,69,.92),rgba(22,26,54,.82) 55%,rgba(28,29,62,.76)); overflow:hidden; position:relative; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr); margin-bottom:16px; box-shadow:var(--shadow); }
+    .hero:before { content:""; position:absolute; width:360px; height:360px; left:35%; top:-260px; background:rgba(95,144,255,.12); filter:blur(70px); border-radius:50%; }
+    .hero-copy { padding:26px 29px; position:relative; z-index:2; align-self:center; }
+    .hero-kicker { display:inline-flex; align-items:center; gap:7px; color:#a8c2ff; background:rgba(120,160,255,.1); border:1px solid rgba(120,160,255,.18); border-radius:30px; padding:5px 9px; font-size:9px; letter-spacing:.45px; font-weight:700; margin-bottom:11px; }
+    .hero-kicker svg { width:12px; height:12px; }
+    .hero h2 { font:800 clamp(21px,2.4vw,30px) Manrope,sans-serif; letter-spacing:-1px; line-height:1.17; max-width:530px; margin:0; }
+    .hero h2 span { color:#93b4ff; }
+    .hero p { color:#a2b1ce; font-size:11px; line-height:1.65; max-width:475px; margin:10px 0 0; }
+    .hero-art { min-height:190px; position:relative; display:grid; place-items:center; overflow:hidden; }
+    .orbit { width:208px; height:142px; border:1px solid rgba(133,166,255,.24); border-radius:50%; position:absolute; transform:rotate(-18deg); animation:orbitWobble 12s ease-in-out infinite alternate; }
+    .orbit.two { width:260px; height:100px; transform:rotate(34deg); border-color:rgba(99,217,232,.18); animation-duration:17s; }
+    .orbit.three { width:168px; height:180px; transform:rotate(66deg); border-color:rgba(153,129,255,.2); animation-duration:20s; }
+    .core-glow { position:absolute; width:122px; height:122px; border-radius:50%; background:radial-gradient(circle,rgba(107,158,255,.34),rgba(116,102,234,.1) 55%,transparent 72%); filter:blur(6px); animation:breathe 3.5s ease-in-out infinite; }
+    .core { width:76px; height:76px; border-radius:24px; transform:rotate(45deg); display:grid; place-items:center; background:linear-gradient(145deg,rgba(113,164,255,.28),rgba(117,97,232,.32)); border:1px solid rgba(189,207,255,.48); box-shadow:0 0 38px rgba(102,151,255,.33),inset 0 0 19px rgba(255,255,255,.1); backdrop-filter:blur(10px); animation:float 5s ease-in-out infinite; z-index:2; }
+    .core svg { width:29px; height:29px; color:#e4edff; transform:rotate(-45deg); }
+    .orbit-node { position:absolute; z-index:3; display:flex; align-items:center; gap:6px; background:rgba(11,20,39,.85); border:1px solid rgba(142,174,255,.24); color:#bdd0f4; padding:6px 9px; border-radius:9px; font-size:8px; font-weight:700; box-shadow:0 7px 20px rgba(0,0,0,.2); animation:float 4.5s ease-in-out infinite; }
+    .orbit-node svg { width:12px; height:12px; color:#9cbaff; }
+    .node-a { top:22px; left:13%; animation-delay:-1s; }.node-b { right:7%; top:51px; animation-delay:-2.2s; }.node-c { left:17%; bottom:22px; animation-delay:-.5s; }
+    .spark { position:absolute; width:4px; height:4px; border-radius:50%; background:#a8caff; box-shadow:0 0 10px #8fb4ff; animation:sparkle 2.5s ease-in-out infinite; }
+    .spark.s1 { left:24%; top:24%; }.spark.s2 { right:18%; bottom:23%; animation-delay:-1s; }.spark.s3 { right:29%; top:17%; animation-delay:-1.7s; }
+    .quick-prompts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin-bottom:15px; }
+    .prompt-card { text-align:left; border:1px solid var(--line); border-radius:12px; padding:11px 12px; background:rgba(18,27,45,.66); color:#aebbd1; transition:.18s; min-height:65px; }
+    .prompt-card:hover { border-color:rgba(124,158,255,.37); background:rgba(43,57,91,.42); transform:translateY(-2px); color:#eff5ff; }
+    .prompt-card strong { display:block; font-size:10px; color:#e4ecfc; margin-bottom:4px; }
+    .prompt-card span { font-size:9px; color:#8190ab; line-height:1.4; display:block; }
+
+    .chat-card { border:1px solid var(--line); border-radius:18px; background:rgba(14,21,36,.82); overflow:hidden; box-shadow:0 15px 40px rgba(0,0,0,.16); }
+    .chat-card-head { height:45px; display:flex; align-items:center; justify-content:space-between; padding:0 15px; border-bottom:1px solid var(--line); background:rgba(255,255,255,.018); }
+    .chat-head-title { display:flex; gap:8px; align-items:center; color:#dce6f8; font-size:10px; font-weight:700; }
+    .chat-head-title svg { color:#8eacff; width:14px; height:14px; }
+    .chat-state { color:#71829f; font-size:9px; }
+    .chat-container { min-height:230px; max-height:calc(100vh - 535px); overflow:auto; padding:18px clamp(13px,2.3vw,28px); display:flex; flex-direction:column; gap:17px; scroll-behavior:smooth; }
+    .welcome-note { max-width:610px; align-self:center; text-align:center; padding:28px 15px 21px; }
+    .welcome-icon { width:43px; height:43px; border:1px solid rgba(125,160,255,.27); background:rgba(103,145,255,.12); border-radius:15px; display:grid; place-items:center; margin:0 auto 12px; color:#9cbaff; box-shadow:0 0 33px rgba(85,133,242,.13); }
+    .welcome-icon svg { width:20px; height:20px; }
+    .welcome-note h3 { font:800 17px Manrope,sans-serif; letter-spacing:-.4px; margin:0 0 6px; }
+    .welcome-note p { color:#8797b2; font-size:10px; line-height:1.65; max-width:460px; margin:0 auto; }
+    .message-row { display:flex; gap:10px; max-width:920px; width:100%; animation:fadeUp .25s ease both; }
+    .message-row.user { align-self:flex-end; justify-content:flex-end; }
+    .avatar { width:27px; height:27px; display:grid; place-items:center; flex:none; border-radius:9px; color:#dce8ff; background:linear-gradient(140deg,#4d78d0,#806bcb); box-shadow:0 5px 15px rgba(70,103,202,.18); }
+    .avatar svg { width:14px; height:14px; }
+    .message-row.user .avatar { order:2; background:linear-gradient(140deg,#28476f,#4776a1); }
+    .message-body { min-width:0; max-width:min(760px,calc(100% - 38px)); }
+    .message-meta { color:#7283a0; font-size:9px; margin:1px 0 6px 2px; display:flex; gap:8px; align-items:center; }
+    .message-bubble { border:1px solid var(--line); background:linear-gradient(145deg,rgba(24,34,55,.9),rgba(16,24,40,.94)); border-radius:4px 14px 14px 14px; padding:12px 14px; color:#d5deef; font-size:11px; line-height:1.72; overflow-wrap:anywhere; }
+    .message-row.user .message-bubble { background:linear-gradient(135deg,#365fa8,#4c5eae); border-color:rgba(156,184,255,.2); color:white; border-radius:14px 4px 14px 14px; }
+    .message-bubble p { margin:0 0 8px; }.message-bubble p:last-child { margin-bottom:0; }
+    .message-bubble strong { color:#fff; font-weight:700; }
+    .message-bubble ul { margin:5px 0 8px; padding-left:18px; }.message-bubble li { margin:2px 0; }
+    .message-bubble h3 { font:700 12px Manrope,sans-serif; margin:8px 0 4px; }
+    .message-bubble code { font-family:ui-monospace,monospace; font-size:10px; background:rgba(0,0,0,.22); padding:2px 5px; border-radius:5px; }
+    .message-row.user .message-meta { justify-content:flex-end; margin-right:2px; }
+    .source-list { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+    .source-chip { display:inline-flex; align-items:center; gap:6px; max-width:100%; border:1px solid rgba(105,157,255,.2); border-radius:8px; padding:5px 8px; background:rgba(86,130,226,.09); color:#a9c4ff; font-size:9px; font-weight:600; text-align:left; }
+    .source-chip:hover { background:rgba(86,130,226,.17); border-color:rgba(105,157,255,.4); }
+    .source-chip svg { width:11px; height:11px; flex:none; }
+    .inline-citation { display:inline-flex; align-items:center; border:1px solid rgba(114,158,255,.35); border-radius:5px; padding:0 5px; margin:0 2px; background:rgba(79,124,220,.16); color:#9dbbff; font-size:.78em; font-weight:750; line-height:1.55; vertical-align:baseline; cursor:pointer; }
+    .inline-citation:hover { background:rgba(79,124,220,.28); border-color:rgba(140,178,255,.7); }
+    .citation-highlight { display:block; white-space:pre-wrap; line-height:1.75; background:rgba(255,255,255,.025); border:1px solid var(--line); border-radius:10px; padding:14px; color:var(--text); }
+    .citation-highlight mark { background:rgba(255,210,91,.23); color:#ffe7a6; border:1px solid rgba(255,210,91,.38); border-radius:4px; padding:1px 2px; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+    .source-evidence-label { display:flex; align-items:center; gap:7px; color:#e6c977; font-size:10px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; margin:0 0 8px; }
+    .source-meta-line { color:var(--muted); font-size:11px; margin-bottom:10px; }
+    .source-list .source-chip { cursor:pointer; }
+
+    .answer-tools { display:flex; align-items:center; gap:6px; margin-top:8px; color:#7586a3; }
+    .answer-tools button { border:0; color:#71819d; display:inline-flex; align-items:center; gap:5px; padding:4px 6px; border-radius:6px; background:transparent; font-size:9px; }
+    .answer-tools button:hover { color:#c8d8f6; background:rgba(255,255,255,.05); }
+    .answer-tools button.selected-positive { color:var(--green); }.answer-tools button.selected-negative { color:var(--danger); }
+    .evidence-box { margin-top:8px; border:1px solid rgba(243,200,117,.17); background:rgba(243,200,117,.045); border-radius:9px; padding:8px 10px; color:#d9c18e; font-size:9px; line-height:1.5; }
+    .typing { display:inline-flex; gap:4px; padding:6px 0; }
+    .typing i { width:5px; height:5px; border-radius:50%; background:#9db8f4; animation:typing 1.1s infinite; }.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+    .composer-wrap { border-top:1px solid var(--line); padding:13px clamp(12px,2.3vw,25px) 14px; background:rgba(12,18,31,.86); }
+    .composer { max-width:1020px; margin:0 auto; border:1px solid rgba(130,157,211,.2); border-radius:15px; background:#111a2b; box-shadow:0 8px 30px rgba(0,0,0,.18); padding:8px 9px 8px 13px; display:flex; align-items:flex-end; gap:9px; transition:border-color .2s,box-shadow .2s; }
+    .composer:focus-within { border-color:rgba(117,159,255,.55); box-shadow:0 0 0 3px rgba(96,139,235,.08),0 8px 30px rgba(0,0,0,.2); }
+    .composer textarea { flex:1; min-width:0; min-height:24px; max-height:110px; resize:none; outline:none; border:0; background:transparent; color:#eaf1ff; font-size:11px; padding:5px 0; line-height:1.45; }
+    .composer textarea::placeholder { color:#75839d; }
+    .composer-actions { display:flex; align-items:center; gap:5px; }
+    .composer-btn { width:32px; height:32px; display:grid; place-items:center; border:0; border-radius:9px; background:transparent; color:#8696b3; transition:.18s; }
+    .composer-attach-btn { flex:0 0 32px; align-self:center; border:1px solid rgba(126,163,255,.18); background:rgba(126,163,255,.07); color:#a9c2f4; }
+    .composer-attach-btn:hover { color:#fff; background:rgba(126,163,255,.18); border-color:rgba(126,163,255,.42); }
+    .composer.dragover { border-color:#91b4ff; background:#17243a; box-shadow:0 0 0 3px rgba(96,139,235,.13); }
+    .attachment-preview { max-width:1020px; margin:0 auto 8px; padding:9px 11px; border:1px solid rgba(126,163,255,.16); border-radius:12px; background:rgba(29,43,68,.52); }
+    .attachment-preview.hidden { display:none; }
+    .attachment-preview-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:7px; color:#aebfe0; font-size:9px; }
+    .attachment-preview-head button { border:0; background:none; color:#8495b4; font-size:9px; cursor:pointer; }
+    .attachment-preview-head button:hover { color:#fff; }
+    .attachment-chips { display:flex; flex-wrap:wrap; gap:6px; }
+    .attachment-chip { display:flex; align-items:center; gap:7px; max-width:245px; min-width:0; padding:6px 8px; border:1px solid rgba(126,163,255,.16); border-radius:9px; background:rgba(9,16,29,.55); color:#dce7fa; }
+    .attachment-chip > i { width:14px; height:14px; flex:0 0 14px; color:#9dbaff; }
+    .attachment-chip-name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:9px; }
+    .attachment-chip-size { color:#7688a8; font-size:8px; white-space:nowrap; }
+    .attachment-remove { flex:0 0 18px; width:18px; height:18px; display:grid; place-items:center; border:0; border-radius:5px; background:transparent; color:#8292ad; cursor:pointer; }
+    .attachment-remove:hover { color:#fff; background:rgba(255,255,255,.08); }
+    .composer-upload-status { max-width:1020px; margin:6px auto 0; color:#a9c3ff; font-size:9px; min-height:12px; }
+    .composer-upload-status:empty { display:none; }
+    .composer-upload-status.error { color:#ff9b9b; }
+    .composer-upload-status.success { color:#8bd9b1; }
+    .composer-btn:hover { color:#dce8ff; background:rgba(255,255,255,.07); }
+    .send-btn { color:white; background:linear-gradient(135deg,#5b8ce9,#756dde); box-shadow:0 6px 16px rgba(75,111,220,.23); }
+    .send-btn:hover { background:linear-gradient(135deg,#75a3f5,#877ff0); color:white; }
+    .composer-foot { max-width:1020px; margin:8px auto 0; display:flex; justify-content:space-between; gap:8px; color:#63718b; font-size:8px; }
+    .composer-foot strong { color:#8697b6; font-weight:600; }
+    .composer-domain { background:transparent; border:0; outline:0; color:#a8b9d7; font-size:9px; font-weight:600; }
+
+    .library-toolbar { display:flex; gap:10px; align-items:center; margin-bottom:13px; }
+    .search-input { min-width:0; flex:1; border:1px solid var(--line); border-radius:10px; background:#101829; padding:10px 12px; color:#dce6f8; font-size:10px; outline:none; }
+    .search-input:focus { border-color:rgba(125,158,255,.5); }
+    .upload-panel { border:1px dashed rgba(126,163,255,.35); border-radius:17px; background:linear-gradient(120deg,rgba(56,86,145,.13),rgba(105,83,164,.07)); padding:22px; text-align:center; margin-bottom:15px; position:relative; transition:.2s; }
+    .upload-panel.dragover { background:rgba(95,139,236,.17); border-color:#8fb1ff; transform:scale(1.005); }
+    .upload-icon { width:44px; height:44px; display:grid; place-items:center; margin:0 auto 10px; border:1px solid rgba(126,163,255,.25); border-radius:14px; background:rgba(109,151,242,.12); color:#a5c0ff; }
+    .upload-icon svg { width:21px; height:21px; }
+    .upload-panel h3 { font:700 14px Manrope,sans-serif; margin:0 0 5px; }
+    .upload-panel p { color:#8392ad; font-size:10px; margin:0 auto 12px; line-height:1.5; }
+    .upload-meta { max-width:690px; margin:15px auto 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; text-align:left; }
+    .field { display:flex; flex-direction:column; gap:5px; min-width:0; }
+    .field label { color:#8696b2; font-size:9px; font-weight:700; }
+    .field input,.field select { width:100%; border:1px solid var(--line-strong); border-radius:9px; padding:8px 9px; background:#101a2b; color:#dce7f8; outline:none; font-size:10px; }
+    .field input:focus,.field select:focus { border-color:rgba(129,163,255,.6); }
+    .document-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    .document-card { border:1px solid var(--line); border-radius:14px; background:linear-gradient(145deg,rgba(19,29,48,.85),rgba(14,21,35,.88)); padding:13px; min-width:0; transition:.2s; }
+    .document-card:hover { transform:translateY(-2px); border-color:rgba(122,159,248,.27); }
+    .doc-card-top { display:flex; gap:9px; align-items:flex-start; }
+    .pdf-icon { width:32px; height:35px; display:grid; place-items:center; flex:none; color:#ffa1aa; background:rgba(255,126,138,.09); border:1px solid rgba(255,126,138,.14); border-radius:9px; }
+    .pdf-icon svg { width:16px; height:16px; }
+    .doc-card-name { color:#e1eaf9; font-size:10px; line-height:1.4; font-weight:700; overflow-wrap:anywhere; }
+    .doc-card-sub { color:#7888a5; font-size:8px; margin-top:3px; }
+    .tag-row { display:flex; flex-wrap:wrap; gap:5px; margin:11px 0; }
+    .tag { border:1px solid var(--line); border-radius:20px; padding:4px 7px; color:#9eacc3; font-size:8px; background:rgba(255,255,255,.025); }
+    .tag.finance { color:#9ed9c2; border-color:rgba(75,213,160,.17); background:rgba(75,213,160,.05); }.tag.healthcare { color:#b6aaff; border-color:rgba(157,133,255,.2); background:rgba(157,133,255,.06); }
+    .doc-card-stats { display:flex; justify-content:space-between; color:#7e8ca6; font-size:8px; padding-top:9px; border-top:1px solid var(--line); }
+    .doc-card-actions { display:flex; gap:6px; margin-top:10px; }
+    .doc-card-actions .btn { flex:1; padding:7px 8px; font-size:8px; }
+    .empty-state { text-align:center; padding:35px 15px; border:1px dashed var(--line-strong); border-radius:14px; color:#8090ac; font-size:10px; line-height:1.6; }
+    .empty-state svg { color:#809fe2; width:24px; height:24px; margin-bottom:8px; }
+    .session-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .session-card { border:1px solid var(--line); border-radius:14px; background:rgba(18,27,45,.78); padding:14px; text-align:left; color:#dce6f7; transition:.2s; }
+    .session-card:hover { transform:translateY(-2px); border-color:rgba(126,160,255,.35); background:rgba(28,41,68,.86); }
+    .session-card.active { border-color:rgba(124,160,255,.55); box-shadow:0 0 0 2px rgba(110,156,255,.08); }
+    .session-title { font-size:11px; font-weight:700; margin-bottom:7px; overflow-wrap:anywhere; }
+    .session-meta { color:#8090aa; font-size:9px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .settings-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .settings-card { padding:16px; background:rgba(18,27,45,.76); border:1px solid var(--line); border-radius:14px; }
+    .settings-card h3 { font:700 12px Manrope,sans-serif; margin:0 0 5px; }
+    .settings-card p { color:#8594ad; font-size:9px; line-height:1.55; margin-bottom:12px; }
+    .range-row { display:flex; justify-content:space-between; color:#c4d1e6; font-size:10px; margin-bottom:8px; }
+    input[type=range] { width:100%; accent-color:#8daaff; }
+    .settings-note { border:1px solid rgba(243,200,117,.16); background:rgba(243,200,117,.045); color:#cdbb91; padding:11px 13px; border-radius:11px; font-size:9px; line-height:1.6; margin-top:12px; }
+
+    .inspector { position:fixed; top:0; bottom:0; right:0; width:min(420px,94vw); z-index:50; border-left:1px solid var(--line-strong); background:#0d1423; box-shadow:-20px 0 70px rgba(0,0,0,.45); transform:translateX(102%); transition:transform .28s ease; display:flex; flex-direction:column; }
+    .inspector.open { transform:translateX(0); }
+    .inspector-head { display:flex; align-items:center; justify-content:space-between; padding:17px; border-bottom:1px solid var(--line); }
+    .inspector-head h3 { font:700 12px Manrope,sans-serif; margin:0 0 4px; }.inspector-head p { margin:0; color:#8191ad; font-size:9px; }
+    .inspector-body { overflow:auto; padding:17px; flex:1; }
+    .inspector-label { color:#7f92b1; font-size:8px; text-transform:uppercase; letter-spacing:1.2px; font-weight:700; margin-bottom:8px; }
+    .excerpt { white-space:pre-wrap; overflow-wrap:anywhere; color:#c5d2e7; background:#080e19; border:1px solid var(--line); border-radius:12px; padding:13px; font:10px/1.75 ui-monospace,monospace; }
+    .overlay { position:fixed; inset:0; background:rgba(1,5,13,.65); backdrop-filter:blur(7px); z-index:60; display:none; align-items:center; justify-content:center; padding:18px; }
+    .overlay.open { display:flex; animation:fadeIn .18s ease; }
+    .modal { width:min(620px,100%); max-height:min(78vh,720px); overflow:auto; border:1px solid var(--line-strong); border-radius:17px; background:#111a2b; box-shadow:0 24px 80px rgba(0,0,0,.55); }
+    .modal-head { display:flex; align-items:center; justify-content:space-between; padding:15px 17px; border-bottom:1px solid var(--line); }
+    .modal-head h3 { font:700 13px Manrope,sans-serif; margin:0; }.modal-body { padding:16px 17px; color:#cbd7ea; font-size:10px; line-height:1.65; }
+    .graph-list { display:flex; flex-direction:column; gap:7px; }.graph-item { padding:10px; border:1px solid var(--line); border-radius:9px; background:rgba(255,255,255,.025); }
+    .graph-item strong { color:#a9c3ff; }.graph-item span { color:#8393af; }
+    .toast-region { position:fixed; right:20px; bottom:20px; z-index:100; display:flex; flex-direction:column; gap:8px; width:min(340px,calc(100vw - 30px)); pointer-events:none; }
+    .toast { pointer-events:auto; border:1px solid var(--line-strong); border-radius:12px; background:#18243a; color:#dfeaff; padding:11px 13px; font-size:10px; line-height:1.5; box-shadow:0 14px 35px rgba(0,0,0,.35); animation:fadeUp .22s ease; }
+    .toast.error { border-color:rgba(255,126,138,.3); color:#ffc2c8; }.toast.success { border-color:rgba(75,213,160,.28); color:#a2f0d0; }
+    .hidden { display:none !important; }
+    @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(75,213,160,.25)} 75%,100%{box-shadow:0 0 0 7px rgba(75,213,160,0)} }
+    @keyframes float { 0%,100%{translate:0 0} 50%{translate:0 -7px} }
+    @keyframes breathe { 0%,100%{transform:scale(.9);opacity:.7} 50%{transform:scale(1.12);opacity:1} }
+    @keyframes orbitWobble { from{rotate:-8deg;scale:.98} to{rotate:8deg;scale:1.03} }
+    @keyframes sparkle { 0%,100%{opacity:.25;transform:scale(.7)} 50%{opacity:1;transform:scale(1.5)} }
+    @keyframes typing { 0%,60%,100%{transform:translateY(0);opacity:.45} 30%{transform:translateY(-4px);opacity:1} }
+    @keyframes sheen { 0%,35%{left:-36px} 65%,100%{left:65px} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(7px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+    .analytics-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+    .analytics-toolbar .muted-note{color:#7e8eaa;font-size:9px}
+    .analytics-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:13px}
+    .analytics-kpi{border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015));padding:14px;min-width:0}
+    .analytics-kpi .k-label{color:#8798b6;font-size:9px;font-weight:700;letter-spacing:.7px;text-transform:uppercase}
+    .analytics-kpi .k-value{font:800 22px Manrope,sans-serif;margin-top:8px;color:#edf3ff;letter-spacing:-.7px}
+    .analytics-kpi .k-sub{color:#71829f;font-size:9px;margin-top:5px}
+    .analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .analytics-card{border:1px solid var(--line);border-radius:15px;background:rgba(17,26,44,.78);padding:15px;min-width:0;overflow:hidden}
+    .analytics-card.wide{grid-column:1/-1}
+    .analytics-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+    .analytics-card h3{font:700 12px Manrope,sans-serif;margin:0;color:#e6eeff}
+    .analytics-card p{font-size:9px;line-height:1.55;color:#7789a8;margin:5px 0 0}
+    .chart-wrap{width:100%;min-height:190px;overflow:hidden}
+    .chart-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+    .chart-legend{display:flex;gap:12px;flex-wrap:wrap;color:#9aa9c2;font-size:9px;margin-top:7px}
+    .legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+    .analytics-select{border:1px solid var(--line-strong);background:#121d31;color:#cbd8ec;border-radius:9px;padding:8px 10px;font-size:10px}
+    .map-wrap{width:100%;min-height:330px;overflow:auto;background:radial-gradient(ellipse at center,rgba(82,122,210,.08),transparent 65%);border:1px solid var(--line);border-radius:12px}
+    .map-wrap svg{width:100%;min-width:620px;height:350px;display:block}
+    .map-note{font-size:9px;line-height:1.55;color:#7c8eaa;margin-top:9px}
+    .activity-list{display:flex;flex-direction:column;gap:7px;max-height:250px;overflow:auto}
+    .activity-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.02)}
+    .activity-row strong{font-size:9px;color:#cad8ef}.activity-row span{font-size:8px;color:#7486a5}
+    .empty-chart{display:grid;place-items:center;min-height:180px;color:#71829f;font-size:10px;text-align:center;padding:20px}
+    @media(max-width:1100px){.analytics-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:640px){.analytics-grid{grid-template-columns:1fr}.analytics-card.wide{grid-column:auto}.analytics-kpi{padding:11px}.analytics-kpi .k-value{font-size:19px}}
+    @media (max-width:1200px) { .app-shell{grid-template-columns:235px minmax(0,1fr)} .document-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr) 280px}.hero-art{min-width:250px} }
+    @media (max-width:900px) { body{overflow:auto}.app-shell{grid-template-columns:1fr;height:auto;min-height:100vh;overflow:visible}.sidebar{position:fixed;inset:0 auto 0 0;width:270px;transform:translateX(-105%);transition:transform .25s ease;box-shadow:20px 0 55px rgba(0,0,0,.4)}.sidebar.mobile-open{transform:translateX(0)}.main-area{min-height:100vh}.topbar{padding:0 17px}.main-scroll{padding:18px 17px 25px}.mobile-menu{display:grid}.chat-container{max-height:55vh}.hero{grid-template-columns:minmax(0,1fr) 220px}.hero-art{min-width:220px}.status-pill{display:none} }
+    @media (max-width:640px) { .topbar{height:59px;min-height:59px}.topbar-right{gap:6px}.top-select{min-width:90px;padding:7px 24px 7px 8px}.crumb{display:none}.page-heading{align-items:flex-start;flex-direction:column}.heading-actions{width:100%}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric-card{padding:11px}.metric-number{font-size:18px}.hero{display:block}.hero-copy{padding:22px 20px 10px}.hero-art{min-height:155px}.orbit{width:180px;height:115px}.orbit.two{width:218px}.node-a{left:9%}.node-b{right:6%}.quick-prompts{grid-template-columns:1fr}.prompt-card{min-height:0}.chat-container{max-height:48vh;padding:14px 12px}.upload-meta{grid-template-columns:1fr}.document-grid,.session-grid,.settings-grid{grid-template-columns:1fr}.composer-foot{font-size:7px}.chat-card-head{padding:0 11px}.chat-state{display:none}.main-scroll{padding:14px 12px 20px}.heading-actions .btn{flex:1}.inspector{width:100%}.composer{gap:5px;padding:7px}.composer textarea{font-size:10px}.composer-actions{gap:2px}.composer-btn{width:30px;height:30px}.composer-attach-btn{flex-basis:30px}.attachment-chip{max-width:100%}.attachment-preview{padding:8px}.composer-upload-status{font-size:8px} }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;scroll-behavior:auto !important;transition-duration:.01ms !important} }
+  
+#knowledgeMap .map-topic,#knowledgeMap .map-document{cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><i data-lucide="brain-circuit"></i></div>
+      <div><div class="brand-name">DocuSense AI</div><div class="brand-sub">Document Intelligence</div></div>
+    </div>
+    <div class="sidebar-scroll">
+      <button class="new-chat" id="newChatBtn"><i data-lucide="plus"></i> New conversation</button>
+      <div class="side-label">Workspace</div>
+      <nav>
+        <button class="nav-btn active" data-view="chat"><i data-lucide="messages-square"></i> Ask your documents</button>
+        <button class="nav-btn" data-view="library"><i data-lucide="folder-open"></i> Knowledge library <span class="nav-count" id="navDocCount">0</span></button>
+        <button class="nav-btn" data-view="history"><i data-lucide="history"></i> Conversation history</button>
+        <button class="nav-btn" data-view="analytics"><i data-lucide="chart-no-axes-combined"></i> Analytics & tracking</button>
+        <button class="nav-btn" data-view="settings"><i data-lucide="sliders-horizontal"></i> Workspace settings</button>
+      </nav>
+      <div class="side-label">Active knowledge scope</div>
+      <div class="scope-card">
+        <div class="scope-head"><span>Included documents</span><button class="tiny-btn" id="refreshDocsBtn" title="Refresh documents"><i data-lucide="refresh-cw"></i></button></div>
+        <div class="doc-scope-list" id="docScopeList"><div class="scope-empty">Loading your knowledge library…</div></div>
+        <div class="scope-footer" id="scopeFooter">No documents selected means search across the full library.</div>
+      </div>
+      <div class="side-label">Research domains</div>
+      <div class="scope-card" style="padding:11px 12px">
+        <div class="system-line"><span style="color:#8fb9ff">●</span> Finance document analysis</div>
+        <div class="system-line" style="margin-top:9px"><span style="color:#b8a6ff">●</span> Healthcare evidence review</div>
+        <div class="scope-footer">Domain routing is a prototype feature. It does not replace professional review.</div>
+      </div>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="system-line"><span class="pulse-dot"></span><span id="sidebarStatus">Connecting to local API…</span></div>
+      <div class="side-footnote">Public-data workspace · Do not upload confidential or patient-identifiable records.</div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu" id="mobileMenuBtn" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+        <div class="crumb">WORKSPACE <span style="margin:0 6px;color:#52617a">/</span> <strong id="breadcrumbTitle">Ask your documents</strong></div>
+      </div>
+      <div class="topbar-right">
+        <span class="status-pill" id="apiStatus"><span class="pulse-dot"></span> System online</span>
+        <select class="top-select" id="domainSelect" aria-label="Research domain">
+          <option value="auto">Auto domain</option><option value="finance">Finance</option><option value="healthcare">Healthcare</option><option value="general">General</option>
+        </select>
+        <button class="icon-btn" id="graphBtn" title="View extracted entities"><i data-lucide="workflow"></i></button>
+        <button class="icon-btn" id="exportBtn" title="Export current conversation"><i data-lucide="download"></i></button>
+        <span class="crumb" id="signedInUser" title="Authenticated account">{{ current_user.email|e }} · {{ current_user.role|replace('_',' ')|title }}</span>
+        <button class="icon-btn" id="logoutBtn" title="Sign out" aria-label="Sign out"><i data-lucide="log-out"></i></button>
+        <div class="profile-dot" title="Authenticated workspace">{{ current_user.email[:1]|upper }}</div>
+      </div>
+    </header>
+
+    <div class="main-scroll">
+      <div class="content-width">
+        <div class="page-heading">
+          <div><div class="eyebrow">Evidence-led AI workspace</div><h1 class="page-title" id="pageTitle">Your knowledge, understood.</h1><p class="page-description" id="pageDescription">Search across documents, compare evidence and inspect the pages behind every answer.</p></div>
+          <div class="heading-actions"><button class="btn" id="refreshMetricsBtn"><i data-lucide="refresh-cw"></i> Refresh data</button><button class="btn btn-primary" id="headingUploadBtn"><i data-lucide="upload"></i> Add documents</button></div>
+        </div>
+
+        <section class="metrics" aria-label="Knowledge base metrics">
+          <div class="metric-card" style="--metric-glow:rgba(112,157,255,.13)"><div class="metric-top"><span class="metric-label">Documents indexed</span><span class="metric-icon"><i data-lucide="files"></i></span></div><div class="metric-number" id="metricDocs">—</div><div class="metric-foot">Available in this workspace</div></div>
+          <div class="metric-card" style="--metric-glow:rgba(164,128,255,.13)"><div class="metric-top"><span class="metric-label">Pages processed</span><span class="metric-icon" style="color:#b4a2ff;background:rgba(164,128,255,.1)"><i data-lucide="book-open"></i></span></div><div class="metric-number" id="metricPages">—</div><div class="metric-foot">Extracted document pages</div></div>
+          <div class="metric-card" style="--metric-glow:rgba(83,212,224,.12)"><div class="metric-top"><span class="metric-label">Searchable chunks</span><span class="metric-icon" style="color:#7fe0e6;background:rgba(83,212,224,.1)"><i data-lucide="layers-3"></i></span></div><div class="metric-number" id="metricChunks">—</div><div class="metric-foot">Indexed retrieval units</div></div>
+          <div class="metric-card" style="--metric-glow:rgba(75,213,160,.1)"><div class="metric-top"><span class="metric-label">Average response</span><span class="metric-icon" style="color:#75dfb5;background:rgba(75,213,160,.1)"><i data-lucide="zap"></i></span></div><div class="metric-number" id="metricLatency">—</div><div class="metric-foot">Measured query latency</div></div>
+        </section>
+
+        <section class="view active" id="chatView">
+          <div class="hero" id="welcomeHero">
+            <div class="hero-copy"><div class="hero-kicker"><i data-lucide="sparkles"></i> RETRIEVAL-AUGMENTED INTELLIGENCE</div><h2>Ask better questions.<br><span>Find grounded answers.</span></h2><p>Bring your reports, policies and research together. DocuSense retrieves relevant passages and shows you where the evidence came from.</p></div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div><div class="core-glow"></div><div class="core"><i data-lucide="brain-circuit"></i></div>
+              <div class="orbit-node node-a"><i data-lucide="file-text"></i> Documents</div><div class="orbit-node node-b"><i data-lucide="landmark"></i> Finance</div><div class="orbit-node node-c"><i data-lucide="heart-pulse"></i> Healthcare</div>
+              <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
+            </div>
+          </div>
+          <div class="quick-prompts" id="quickPrompts">
+            <button class="prompt-card" data-prompt="Summarize the key findings in my selected documents."><strong>Summarize key findings</strong><span>Get a concise overview with source references.</span></button>
+            <button class="prompt-card" data-prompt="Compare the main figures or recommendations across the selected documents."><strong>Compare documents</strong><span>Surface similarities, differences and conflicts.</span></button>
+            <button class="prompt-card" data-prompt="What important information is missing from the available evidence?"><strong>Find evidence gaps</strong><span>Identify details the documents do not establish.</span></button>
+          </div>
+          <div class="chat-card">
+            <div class="chat-card-head"><div class="chat-head-title"><i data-lucide="messages-square"></i> Research conversation <span style="color:#637693;font-weight:500" id="currentSessionLabel">· New session</span></div><span class="chat-state" id="chatStateLabel">Ready for your question</span></div>
+            <div class="chat-container" id="chatContainer"><div class="welcome-note"><div class="welcome-icon"><i data-lucide="sparkles"></i></div><h3>What would you like to explore?</h3><p>Ask a question about the documents in your active scope. Use the domain selector to focus retrieval, or leave it on Auto domain.</p></div></div>
+            <div class="composer-wrap">
+              <div class="attachment-preview hidden" id="composerAttachments" aria-live="polite">
+                <div class="attachment-preview-head"><span id="attachmentCount">0 documents selected</span><button type="button" id="clearAttachmentsBtn">Clear all</button></div>
+                <div class="attachment-chips" id="attachmentChips"></div>
+              </div>
+              <form class="composer" id="queryForm">
+                <input type="file" id="composerFileInput" class="hidden" accept=".pdf,application/pdf" multiple aria-label="Choose multiple PDF documents">
+                <button type="button" class="composer-btn composer-attach-btn" id="addFilesBtn" title="Attach multiple PDF documents" aria-label="Attach multiple PDF documents"><i data-lucide="paperclip"></i></button>
+                <textarea id="queryInput" rows="1" placeholder="Ask a question or attach documents…" aria-label="Ask a question"></textarea>
+                <div class="composer-actions"><button type="button" class="composer-btn" id="micBtn" title="Use voice input" aria-label="Use voice input"><i data-lucide="mic"></i></button><button type="submit" class="composer-btn send-btn" id="sendBtn" title="Send question or upload documents" aria-label="Send question or upload documents"><i data-lucide="arrow-up"></i></button></div>
+              </form>
+              <div class="composer-upload-status" id="composerUploadStatus" role="status" aria-live="polite"></div>
+              <div class="composer-foot"><span><strong>Enter</strong> to send · <strong>Shift + Enter</strong> for a new line · <strong>Attach</strong> multiple PDFs</span><span>Answers may need human verification · Sources are inspectable</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="libraryView">
+          <div class="upload-panel" id="uploadPanel">
+            <div class="upload-icon"><i data-lucide="cloud-upload"></i></div>
+            <h3>Bring your documents into DocuSense</h3>
+            <p>Upload one or several PDFs together. Each document is extracted, chunked and indexed into your knowledge base.<br>PDF only · Select multiple files in one go.</p>
+            <input type="file" id="fileInput" accept=".pdf,application/pdf" class="hidden" multiple>
+            <button class="btn btn-primary" id="browseFilesBtn"><i data-lucide="folder-up"></i> Choose PDFs</button>
+            <div class="upload-meta">
+              <div class="field"><label for="uploadDomain">Document domain</label><select id="uploadDomain"><option value="general">General</option><option value="finance">Finance</option><option value="healthcare">Healthcare</option></select></div>
+              <div class="field"><label for="documentType">Document type</label><select id="documentType"><option value="other">Other</option><option value="annual_report">Annual report</option><option value="financial_statement">Financial statement</option><option value="clinical_guideline">Clinical guideline</option><option value="research_paper">Research paper</option><option value="policy">Policy / regulation</option></select></div>
+              <div class="field"><label for="documentVersion">Version / year (optional)</label><input id="documentVersion" type="text" maxlength="60" placeholder="e.g. 2025 or v2"></div>
+            </div>
+            <div id="uploadSelection" style="color:#8fa2c3;font-size:9px;margin-top:11px">No file selected</div>
+            <div id="uploadProgress" class="hidden" style="margin-top:10px;color:#a9c3ff;font-size:10px"><span class="typing"><i></i><i></i><i></i></span> Uploading and indexing selected documents…</div>
+          </div>
+          <div class="library-toolbar"><input class="search-input" id="documentSearch" placeholder="Search by document name…"><button class="btn" id="libraryRefreshBtn"><i data-lucide="refresh-cw"></i> Refresh</button><span style="color:#8090aa;font-size:9px" id="libraryCount">0 documents</span></div>
+          <div class="document-grid" id="documentGrid"><div class="empty-state"><i data-lucide="folder-search"></i><br>Loading your library…</div></div>
+        </section>
+
+        <section class="view" id="historyView">
+          <div class="page-heading" style="margin:0 0 13px"><div><div class="eyebrow">Your research trail</div><h2 class="page-title" style="font-size:20px">Conversation history</h2><p class="page-description">Return to a previous thread and continue where you left off.</p></div><button class="btn btn-primary" id="historyNewBtn"><i data-lucide="plus"></i> New conversation</button></div>
+          <div class="session-grid" id="sessionGrid"><div class="empty-state">Loading conversations…</div></div>
+        </section>
+
+        <section class="view" id="analyticsView">
+          <div class="analytics-toolbar">
+            <div><div class="eyebrow">Workspace observability</div><div class="muted-note" id="analyticsScope">Metrics are scoped to documents and activity you are authorised to view.</div></div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select class="analytics-select" id="analyticsPeriod" aria-label="Analytics period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select><button class="btn" id="verifyAuditBtn" style="display:none"><i data-lucide="shield-check"></i> Verify audit chain</button><button class="btn" id="opsHealthBtn" style="display:none"><i data-lucide="activity"></i> System health</button><button class="btn" id="analyticsExportBtn"><i data-lucide="download"></i> Export CSV</button><button class="btn" id="analyticsRefreshBtn"><i data-lucide="refresh-cw"></i> Refresh analytics</button></div>
+          </div>
+          <div class="analytics-kpis" id="analyticsKpis">
+            <div class="analytics-kpi"><div class="k-label">Documents available</div><div class="k-value">—</div><div class="k-sub">Permission-filtered library</div></div>
+            <div class="analytics-kpi"><div class="k-label">Queries processed</div><div class="k-value">—</div><div class="k-sub">Selected reporting period</div></div>
+            <div class="analytics-kpi"><div class="k-label">Average latency</div><div class="k-value">—</div><div class="k-sub">Measured server-side</div></div>
+            <div class="analytics-kpi"><div class="k-label">Citation coverage</div><div class="k-value">—</div><div class="k-sub">Answers with at least one accessible citation</div></div>
+            <div class="analytics-kpi"><div class="k-label">Documents per answer</div><div class="k-value">—</div><div class="k-sub">Mean distinct sources cited per answer</div></div>
+            <div class="analytics-kpi"><div class="k-label">Audit events</div><div class="k-value">—</div><div class="k-sub">Recorded activity in this period</div></div>
+          </div>
+          <div class="analytics-grid">
+            <article class="analytics-card"><div class="analytics-card-head"><div><h3>Knowledge activity</h3><p>Daily document uploads and questions asked.</p></div><span class="tag">Activity</span></div><div class="chart-wrap" id="activityChart"><div class="empty-chart">Loading activity…</div></div><div class="chart-legend"><span><i class="legend-dot" style="background:#77a7ff"></i>Queries</span><span><i class="legend-dot" style="background:#59d8b0"></i>Successful uploads</span><span><i class="legend-dot" style="background:#ff828e"></i>Failed uploads</span></div></article>
+            <article class="analytics-card"><div class="analytics-card-head"><div><h3>Response latency</h3><p>Daily mean query time, in milliseconds.</p></div><span class="tag">Performance</span></div><div class="chart-wrap" id="latencyChart"><div class="empty-chart">Loading latency…</div></div></article>
+            <article class="analytics-card"><div class="analytics-card-head"><div><h3>Documents by domain</h3><p>Visible documents grouped by assigned domain.</p></div><span class="tag">Library</span></div><div class="chart-wrap" id="domainChart"><div class="empty-chart">Loading domains…</div></div></article>
+            <article class="analytics-card"><div class="analytics-card-head"><div><h3>Document registry</h3><p>Current status of documents visible in your authorised library.</p></div><span class="tag">Library</span></div><div class="chart-wrap" id="indexHealthChart"><div class="empty-chart">Loading document status…</div></div></article>
+            <article class="analytics-card"><div class="analytics-card-head"><div><h3>Upload outcomes</h3><p>Indexed, duplicate and failed upload attempts recorded since tracking was enabled.</p></div><span class="tag">Ingestion quality</span></div><div class="chart-wrap" id="ingestionStatusChart"><div class="empty-chart">Loading upload outcomes…</div></div></article>
+            <article class="analytics-card"><div class="analytics-card-head"><div><h3>Storage by domain</h3><p>Total original file size for documents you can access.</p></div><span class="tag">Storage</span></div><div class="chart-wrap" id="storageDomainChart"><div class="empty-chart">Loading storage…</div></div></article>
+            <article class="analytics-card"><div class="analytics-card-head"><div><h3>Queries by domain</h3><p>How your workspace is being used across Finance and Healthcare.</p></div><span class="tag">Usage</span></div><div class="chart-wrap" id="queriesDomainChart"><div class="empty-chart">Loading query domains…</div></div></article>
+            <article class="analytics-card"><div class="analytics-card-head"><div><h3>Most cited documents</h3><p>Documents used as evidence in answers during this period.</p></div><span class="tag">Evidence</span></div><div class="chart-wrap" id="topCitedChart"><div class="empty-chart">Loading cited sources…</div></div></article>
+            <article class="analytics-card"><div class="analytics-card-head"><div><h3>Audited activity</h3><p>Recent application events, grouped by action family.</p></div><span class="tag">Governance</span></div><div class="chart-wrap" id="securityChart"><div class="empty-chart">Loading audit events…</div></div></article>
+            <article class="analytics-card wide"><div class="analytics-card-head"><div><h3>Document relationship map</h3><p>Explore documents connected through recurring terms in their indexed text. Select a document to filter the library.</p></div><span class="tag">Knowledge map</span></div><div class="map-wrap" id="knowledgeMap"><div class="empty-chart">Building your document map…</div></div><div class="map-note" id="knowledgeMapNote">Terms are navigation signals, not verified entities or factual relationships.</div></article>
+            <article class="analytics-card"><div class="analytics-card-head"><div><h3>Recent upload outcomes</h3><p>Upload attempts without storing filenames or extracted content in analytics.</p></div><span class="tag">Ingestion tracking</span></div><div class="activity-list" id="recentIngestions"><div class="empty-chart">Loading upload outcomes…</div></div></article>
+            <article class="analytics-card"><div class="analytics-card-head"><div><h3>Recent workspace activity</h3><p>Latest actions within your authorised visibility.</p></div><span class="tag">Audit trail</span></div><div class="activity-list" id="recentActivity"><div class="empty-chart">Loading activity…</div></div></article>
+          </div>
+        </section>
+
+        <section class="view" id="settingsView">
+          <div class="eyebrow">Personalize retrieval</div><h2 class="page-title" style="font-size:20px">Workspace settings</h2><p class="page-description" style="margin-bottom:16px">Tune retrieval depth and response style for this browser session.</p>
+          <div class="settings-grid">
+            <div class="settings-card"><h3>Retrieval depth</h3><p>Control how many passages are passed forward after retrieval and ranking. Higher values may add context and latency.</p><div class="range-row"><label for="topKSlider">Top-K passages</label><strong id="topKVal">6</strong></div><input type="range" id="topKSlider" min="2" max="15" value="6"></div>
+            <div class="settings-card"><h3>Response creativity</h3><p>Lower temperature favors more consistent wording. It does not improve evidence quality by itself.</p><div class="range-row"><label for="tempSlider">Temperature</label><strong id="tempVal">0.1</strong></div><input type="range" id="tempSlider" min="0" max="1" step="0.1" value="0.1"></div>
+            <div class="settings-card"><h3>Workspace profile</h3><p>This profile is sent as session metadata. It is not an authentication or authorization control.</p><div class="field"><label for="userRole">Profile label</label><select id="userRole"><option value="Researcher">Researcher</option><option value="Financial Analyst">Financial analyst</option><option value="Clinical Researcher">Clinical researcher</option><option value="Reviewer">Reviewer</option></select></div></div>
+            <div class="settings-card"><h3>Voice input</h3><p>Use your browser's speech recognition where supported. Audio is converted to text before submission.</p><div class="system-line"><i data-lucide="mic" style="width:15px;color:#9ab8ff"></i><span id="voiceSupport">Checking browser support…</span></div></div>
+          </div>
+          <div class="settings-card" style="margin-top:14px"><h3><i data-lucide="key-round" style="width:15px;vertical-align:middle;color:#78dcb1"></i> Multi-factor authentication</h3><p>Require an authenticator app for sign-in. DocuSense also issues one-time recovery codes so you can regain access if your authenticator device is unavailable.</p><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="tag">MFA: {{ 'Enabled' if current_user.mfa_enabled else 'Not enabled' }}</span>{% if not current_user.mfa_enabled %}<button class="btn btn-primary" id="enableMfaBtn">Set up authenticator</button>{% endif %}</div><div id="mfaSetupInfo" style="display:none;margin-top:12px;color:#9cabc3;font-size:11px;overflow-wrap:anywhere"></div><div id="mfaRecoveryPanel" style="display:none;margin-top:12px"><p style="color:#c7d6f2;font-size:11px">Save these one-time codes now. The previous set is invalidated whenever a new set is generated.</p><textarea id="mfaRecoveryCodes" readonly rows="5" style="width:100%;font-family:monospace"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn" id="copyMfaRecoveryCodesBtn">Copy codes</button><button type="button" class="btn" id="mfaRecoverySavedBtn">I have saved these codes</button></div></div><div id="mfaRecoveryRegenerateRow" style="display:{% if current_user.mfa_enabled %}flex{% else %}none{% endif %};gap:8px;align-items:end;margin-top:12px;flex-wrap:wrap"><div class="field"><label for="mfaRecoveryCurrentCode">Current authenticator code</label><input id="mfaRecoveryCurrentCode" inputmode="numeric" maxlength="6" placeholder="123456"></div><button class="btn" id="regenerateMfaRecoveryCodesBtn" type="button">Regenerate recovery codes</button></div><div id="mfaConfirmRow" style="display:none;gap:8px;align-items:end;margin-top:10px"><div class="field"><label for="mfaConfirmCode">6-digit authenticator code</label><input id="mfaConfirmCode" inputmode="numeric" maxlength="6" placeholder="123456"></div><button class="btn" id="confirmMfaBtn">Confirm MFA</button></div></div>
+          <div class="settings-card" style="margin-top:14px"><h3><i data-lucide="key-round" style="width:15px;vertical-align:middle;color:#78dcb1"></i> Change password</h3><p>Change your password after suspected exposure or according to your organisation's credential policy. Existing sessions on all devices will be revoked.</p><form id="passwordChangeForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px;align-items:end"><div class="field"><label for="currentPassword">Current password</label><input id="currentPassword" type="password" autocomplete="current-password" required maxlength="256"></div><div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" autocomplete="new-password" required minlength="12" maxlength="256"></div><button class="btn btn-primary" type="submit">Change password</button></form></div>
+          <div class="settings-card" style="margin-top:14px"><h3><i data-lucide="shield-check" style="width:15px;vertical-align:middle;color:#78dcb1"></i> Security & privacy</h3><p>Signed-in account: <strong>{{ current_user.email|e }}</strong> · Role: <strong>{{ current_user.role|replace('_',' ')|title }}</strong>. API requests require authentication and CSRF validation. Document retrieval is limited to your organisation and document permissions.</p><p style="margin-bottom:0">The interface deters common print/copy shortcuts and hides content when the window loses focus. Web browsers cannot guarantee blocking operating-system screenshots, external cameras, or privileged capture tools.</p></div>
+          {% if current_user.role == 'admin' %}
+          <div class="settings-card" style="margin-top:14px"><h3>Organisation access management</h3><p>Create accounts for authorised team members. Passwords must be at least 12 characters. Available roles restrict Finance and Healthcare scopes.</p><form id="adminUserForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;align-items:end"><div class="field"><label for="newUserEmail">Email</label><input id="newUserEmail" type="email" required maxlength="254" placeholder="analyst@company.com"></div><div class="field"><label for="newUserPassword">Temporary password</label><input id="newUserPassword" type="password" required minlength="12" placeholder="At least 12 characters"></div><div class="field"><label for="newUserRole">Role</label><select id="newUserRole"><option value="finance_analyst">Finance analyst</option><option value="clinician">Clinician / healthcare</option><option value="auditor">Auditor (read-only)</option><option value="admin">Administrator</option></select></div><button class="btn btn-primary" type="submit">Create user</button></form><div id="adminUserList" style="margin-top:14px;color:#9cabc3;font-size:11px">Loading organisation users…</div><button class="btn" id="refreshAuditBtn" style="margin-top:12px">Refresh security audit log</button><div id="auditEventList" style="margin-top:10px;color:#9cabc3;font-size:10px;max-height:220px;overflow:auto">Audit events are restricted to administrators and auditors.</div></div>
+          {% endif %}
+          {% if current_user.role == 'auditor' %}
+          <div class="settings-card" style="margin-top:14px"><h3>Security audit events</h3><p>Read-only audit history for your organisation.</p><button class="btn" id="refreshAuditBtn">Refresh audit log</button><div id="auditEventList" style="margin-top:10px;color:#9cabc3;font-size:10px;max-height:260px;overflow:auto">Loading security events…</div></div>
+          {% endif %}
+          <div class="settings-note"><strong>Data handling notice:</strong> Pattern-based PII redaction is a partial safeguard, not complete de-identification. Do not use this system for diagnosis or treatment decisions. Before production use with regulated records, validate the AI provider's contractual/privacy controls, deploy encrypted storage and complete a security assessment.</div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<aside class="inspector" id="inspectorPane" aria-label="Source inspector">
+  <div class="inspector-head"><div><h3 id="inspectorTitle">Source passage</h3><p id="inspectorSubtitle">Document evidence · page</p></div><button class="icon-btn" id="closeInspectorBtn" aria-label="Close source panel"><i data-lucide="x"></i></button></div>
+  <div class="inspector-body"><div class="inspector-label">Retrieved page content</div><div class="excerpt" id="inspectorContent">Choose a source chip in an answer to inspect the matching page.</div></div>
+</aside>
+
+<div class="overlay" id="summaryModal"><div class="modal"><div class="modal-head"><h3><i data-lucide="sparkles" style="width:15px;vertical-align:middle;color:#9db8ff"></i> Document briefing</h3><button class="icon-btn" data-close="summaryModal"><i data-lucide="x"></i></button></div><div class="modal-body" id="summaryContent"></div></div></div>
+<div class="overlay" id="graphModal"><div class="modal"><div class="modal-head"><h3><i data-lucide="workflow" style="width:15px;vertical-align:middle;color:#9db8ff"></i> Extracted entity relationships</h3><button class="icon-btn" data-close="graphModal"><i data-lucide="x"></i></button></div><div class="modal-body"><div id="graphContent" class="graph-list">Loading extracted entities…</div><p style="color:#71819b;font-size:8px;margin:12px 0 0">Only entities actually stored by the backend are shown here. An empty graph means no relationships have been extracted yet.</p></div></div></div>
+<div class="toast-region" id="toastRegion" aria-live="polite"></div>
+<div id="securityWatermark" aria-hidden="true">PROTECTED WORKSPACE · {{ current_user.email|e }} · {{ current_user.id[:8]|e }}</div>
+<div id="privacyShield" role="status" aria-live="polite"><div class="shield-card"><i data-lucide="shield-lock" style="width:36px;height:36px;color:#91b0ff"></i><h2 style="font:800 20px Manrope,sans-serif;margin:16px 0 8px">Protected screen</h2><p style="color:#9daeca;font-size:13px;line-height:1.6;margin:0">DocuSense content is hidden while this window is not active. Return to the app to continue.</p></div></div>
+
+<script nonce="{{ csp_nonce }}">
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const CSRF_TOKEN = document.querySelector('meta[name=csrf-token]')?.content || '';
+  const CURRENT_USER = {{ {'id': current_user.id, 'email': current_user.email, 'role': current_user.role, 'mfa_enabled': current_user.mfa_enabled}|tojson }};
+  const VOICE_ENABLED = {{ 'true' if voice_enabled else 'false' }};
+  const state = {
+    sessionId: null, documents: [], sessions: [], summaries: {}, metrics: {},
+    currentView: 'chat', queryBusy: false, uploadBusy: false, voiceRecognition: null, selectedFiles: [], analyticsData: null,
+    topK: 6, temperature: 0.1, currentMessages: []
+  };
+  const esc = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const iconRefresh = () => { if (window.lucide) window.lucide.createIcons(); };
+  const toast = (message, type='') => {
+    const node = document.createElement('div'); node.className = `toast ${type}`; node.textContent = message;
+    $('toastRegion').appendChild(node); setTimeout(() => node.remove(), 4200);
+  };
+  async function api(url, options={}) {
+    const method = String(options.method || 'GET').toUpperCase();
+    const headers = new Headers(options.headers || {});
+    if (!['GET','HEAD','OPTIONS'].includes(method)) headers.set('X-CSRF-Token', CSRF_TOKEN);
+    const response = await fetch(url, {...options, headers, credentials:'same-origin'});
+    if (response.status === 401) { window.location.assign('/login'); throw new Error('Your session has expired. Please sign in again.'); }
+    const contentType = response.headers.get('content-type') || '';
+    let payload = null;
+    if (contentType.includes('application/json')) payload = await response.json();
+    if (!response.ok) throw new Error(payload?.error || `Request failed (${response.status})`);
+    return payload;
+  }
+  const jsonOptions = (method, body) => ({ method, headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+  const fmt = (value) => new Intl.NumberFormat().format(Number(value || 0));
+  const fmtBytes = (bytes) => { const n = Number(bytes || 0); if (!n) return 'Size unavailable'; const units=['B','KB','MB','GB']; const i=Math.min(Math.floor(Math.log(n)/Math.log(1024)),3); return `${(n/Math.pow(1024,i)).toFixed(i?1:0)} ${units[i]}`; };
+  const shortDate = (value) => { if (!value) return 'Recently'; const d = new Date(value.replace(' ', 'T') + (value.endsWith('Z') ? '' : 'Z')); return Number.isNaN(d.getTime()) ? value : d.toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}); };
+  function setView(view) {
+    state.currentView = view;
+    document.querySelectorAll('.view').forEach(el => el.classList.toggle('active', el.id === `${view}View`));
+    document.querySelectorAll('.nav-btn').forEach(el => el.classList.toggle('active', el.dataset.view === view));
+    const titles = {chat:['Ask your documents','Your knowledge, understood.','Search across documents, compare evidence and inspect the pages behind every answer.'],library:['Knowledge library','Your document collection.','Manage indexed PDFs, summaries and domain metadata.'],history:['Conversation history','Pick up where you left off.','Your previous research threads are saved in this workspace.'],analytics:['Analytics & tracking','See how your knowledge base is performing.','Track document ingestion, research activity, response speed, security events and connected topics.'],settings:['Workspace settings','Tune your research workspace.','Adjust retrieval and response settings for this browser session.']};
+    $('breadcrumbTitle').textContent = titles[view][0]; $('pageTitle').textContent = titles[view][1]; $('pageDescription').textContent = titles[view][2];
+    $('headingUploadBtn').classList.toggle('hidden', view === 'library');
+    $('exportBtn').classList.toggle('hidden', view !== 'chat');
+    $('graphBtn').classList.toggle('hidden', view === 'settings');
+    $('sidebar').classList.remove('mobile-open');
+    if (view === 'library') renderDocuments();
+    if (view === 'history') renderSessions();
+    if (view === 'analytics') { if($('verifyAuditBtn'))$('verifyAuditBtn').style.display=['admin','auditor'].includes(CURRENT_USER.role)?'inline-flex':'none'; if($('opsHealthBtn'))$('opsHealthBtn').style.display=CURRENT_USER.role==='admin'?'inline-flex':'none'; loadAnalytics(); }
+  }
+  function normalizedDoc(doc) {
+    if (typeof doc === 'string') return {id:doc, filename:doc, domain:'general', page_count:0, chunk_count:0, legacy:true};
+    return {...doc, id:String(doc.id || doc.document_id || doc.filename || ''), filename:String(doc.filename || doc.source || 'Untitled PDF')};
+  }
+  function selectedDocumentIds() {
+    return [...document.querySelectorAll('input[name="docScope"]:checked')].map(el => el.value).filter(Boolean);
+  }
+  function renderScope() {
+    const list = $('docScopeList');
+    if (!state.documents.length) { list.innerHTML = '<div class="scope-empty">Your library is empty.<br>Add a PDF to begin exploring.</div>'; $('scopeFooter').textContent = 'Upload a PDF in Knowledge library to get started.'; return; }
+    list.innerHTML = state.documents.map(doc => `<label class="scope-row"><input type="checkbox" name="docScope" value="${esc(doc.id)}" checked aria-label="Include ${esc(doc.filename)}"><i data-lucide="file-text" class="scope-file"></i><span class="scope-name" title="${esc(doc.filename)}">${esc(doc.filename)}</span></label>`).join('');
+    $('scopeFooter').textContent = 'Uncheck documents to narrow retrieval. If none are selected, all documents are searched.';
+    $('navDocCount').textContent = state.documents.length;
+    iconRefresh();
+  }
+  function renderDocuments(filter='') {
+    const grid = $('documentGrid'); const q = filter.trim().toLowerCase();
+    const docs = state.documents.filter(doc => `${doc.filename} ${doc.domain} ${doc.document_type}`.toLowerCase().includes(q));
+    $('libraryCount').textContent = `${docs.length} document${docs.length===1?'':'s'}`;
+    if (!docs.length) { grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><i data-lucide="folder-search"></i><br>${state.documents.length ? 'No documents match this search.' : 'Your knowledge base is empty. Upload a PDF to create your first searchable document.'}</div>`; iconRefresh(); return; }
+    grid.innerHTML = docs.map(doc => {
+      const domain = ['finance','healthcare'].includes((doc.domain||'').toLowerCase()) ? doc.domain.toLowerCase() : 'general';
+      const summaryKey = doc.version && doc.version !== 'unspecified' ? `${doc.filename} (${doc.version})` : doc.filename;
+      const hasSummary = Boolean(state.summaries[summaryKey] || state.summaries[doc.filename]);
+      return `<article class="document-card">
+        <div class="doc-card-top"><div class="pdf-icon"><i data-lucide="file-pdf"></i></div><div style="min-width:0;flex:1"><div class="doc-card-name" title="${esc(doc.filename)}">${esc(doc.filename)}</div><div class="doc-card-sub">${esc(fmtBytes(doc.file_size_bytes))} · Added ${esc(shortDate(doc.upload_timestamp))}</div></div></div>
+        <div class="tag-row"><span class="tag ${domain}">${esc(domain)}</span><span class="tag">${esc((doc.document_type||'other').replaceAll('_',' '))}</span>${doc.version && doc.version!=='unspecified'?`<span class="tag">${esc(doc.version)}</span>`:''}</div>
+        <div class="doc-card-stats"><span>${esc(fmt(doc.page_count))} pages</span><span>${esc(fmt(doc.chunk_count))} chunks</span><span>${esc(doc.status||'Indexed')}</span></div>
+        <div class="doc-card-actions">${hasSummary?`<button class="btn" data-summary="${esc(summaryKey)}" data-fallback-summary="${esc(doc.filename)}"><i data-lucide="sparkles"></i> Briefing</button>`:'<span class="tag" style="align-self:center">No summary</span>'}<button class="btn btn-danger" data-delete-doc="${esc(doc.id)}" ${doc.legacy?'disabled title="Legacy document record cannot be deleted from this interface"':''}><i data-lucide="trash-2"></i> Remove</button></div>
+      </article>`;
+    }).join('');
+    iconRefresh();
+  }
+  async function loadDocuments() {
+    try {
+      const data = await api('/api/documents');
+      state.documents = (data.documents || []).map(normalizedDoc);
+      state.summaries = await api('/api/summaries').catch(() => ({}));
+      renderScope(); renderDocuments($('documentSearch').value || '');
+    } catch (error) { toast(`Could not load documents: ${error.message}`, 'error'); }
+  }
+  async function loadMetrics() {
+    try {
+      state.metrics = await api('/api/metrics');
+      $('metricDocs').textContent = fmt(state.metrics.total_documents);
+      $('metricPages').textContent = fmt(state.metrics.total_pages);
+      $('metricChunks').textContent = fmt(state.metrics.total_chunks);
+      const latency = Number(state.metrics.avg_latency_ms ?? state.metrics.avg_latency ?? 0);
+      $('metricLatency').textContent = latency ? `${Math.round(latency)} ms` : '—';
+    } catch (error) { toast(`Metrics unavailable: ${error.message}`, 'error'); }
+  }
+  function svgLineChart(containerId, rows, series) {
+    const root=$(containerId); if(!root)return;
+    if(!rows?.length){root.innerHTML='<div class="empty-chart">No activity recorded for this period yet.</div>';return;}
+    const W=720,H=230,L=42,R=12,T=14,B=35,plotW=W-L-R,plotH=H-T-B;
+    const max=Math.max(1,...rows.flatMap(r=>series.map(s=>Number(r[s.key]||0))));
+    const x=i=>L+(rows.length<=1?plotW/2:(i/(rows.length-1))*plotW);
+    const y=v=>T+plotH-(Number(v||0)/max)*plotH;
+    let grid=''; for(let i=0;i<4;i++){const yy=T+(plotH*i/3);grid+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="rgba(151,170,207,.13)"/><text x="${L-8}" y="${yy+3}" fill="#70819f" font-size="10" text-anchor="end">${Math.round(max*(1-i/3))}</text>`;}
+    const paths=series.map(ser=>{const pts=rows.map((r,i)=>`${x(i)},${y(r[ser.key])}`).join(' ');return `<polyline points="${pts}" fill="none" stroke="${ser.color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`+rows.map((r,i)=>`<circle cx="${x(i)}" cy="${y(r[ser.key])}" r="2.5" fill="${ser.color}"><title>${esc(r.date)} · ${esc(ser.label)}: ${Number(r[ser.key]||0)}</title></circle>`).join('');}).join('');
+    const labels=rows.filter((_,i)=>i===0||i===rows.length-1||i===Math.floor(rows.length/2)).map(r=>{const i=rows.indexOf(r);return `<text x="${x(i)}" y="${H-10}" fill="#71829f" font-size="10" text-anchor="middle">${esc(r.date.slice(5))}</text>`;}).join('');
+    root.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Time series chart">${grid}${paths}${labels}</svg>`;
+  }
+  function renderDomainBars(containerId, items, suffix = '') {
+    const root=$(containerId); if(!root)return;
+    if(!items?.length){root.innerHTML='<div class="empty-chart">No domain data available.</div>';return;}
+    const W=700,rowH=48,H=Math.max(150,items.length*rowH+20),max=Math.max(1,...items.map(x=>Number(x.value||0)));
+    root.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Documents by domain">${items.map((item,i)=>{const y=18+i*rowH,bar=Math.max(2,(Number(item.value||0)/max)*430);const color=['#78a6ff','#63d5b0','#b29aff','#f3c875'][i%4];return `<text x="0" y="${y+13}" fill="#b6c5df" font-size="12">${esc(item.label)}</text><rect x="145" y="${y}" width="430" height="18" rx="7" fill="rgba(255,255,255,.055)"/><rect x="145" y="${y}" width="${bar}" height="18" rx="7" fill="${color}"/><text x="590" y="${y+13}" fill="#dce7fa" font-size="12">${Number(item.value||0).toLocaleString()}${esc(suffix)}</text>`;}).join('')}</svg>`;
+  }
+  function renderSecurityBars(items) {
+    const root=$('securityChart'); if(!root)return;
+    if(!items?.length){root.innerHTML='<div class="empty-chart">No audit events recorded.</div>';return;}
+    const W=700,rowH=36,H=Math.max(150,items.length*rowH+16),max=Math.max(1,...items.map(x=>Number(x.value||0)));
+    root.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Audit events by category">${items.map((item,i)=>{const y=12+i*rowH,bar=(Number(item.value||0)/max)*440;return `<text x="0" y="${y+13}" fill="#b6c5df" font-size="11">${esc(item.label)}</text><rect x="160" y="${y}" width="440" height="16" rx="6" fill="rgba(255,255,255,.05)"/><rect x="160" y="${y}" width="${bar}" height="16" rx="6" fill="#8b9df3"/><text x="615" y="${y+12}" fill="#dce7fa" font-size="11">${Number(item.value||0)}</text>`;}).join('')}</svg>`;
+  }
+  function renderKnowledgeMap(map) {
+    const root=$('knowledgeMap'); if(!root)return;
+    const nodes=map?.nodes||[],edges=map?.edges||[];
+    if(!nodes.length){root.innerHTML='<div class="empty-chart">Upload and index documents to build a topic map.</div>'; $('knowledgeMapNote').textContent=map?.note||'No accessible topics were found.';return;}
+    const docs=nodes.filter(n=>n.type==='document'),topics=nodes.filter(n=>n.type==='topic');
+    const W=900,H=Math.max(360,Math.min(1500,Math.max(docs.length*42,topics.length*32)+55)),positions={};
+    docs.forEach((n,i)=>positions[n.id]={x:165,y:34+(i+0.5)*(H-58)/Math.max(1,docs.length)});
+    topics.forEach((n,i)=>positions[n.id]={x:710,y:34+(i+0.5)*(H-58)/Math.max(1,topics.length)});
+    const lineSvg=edges.map(e=>{const a=positions[e.source],b=positions[e.target];if(!a||!b)return '';return `<line x1="${a.x+112}" y1="${a.y}" x2="${b.x-72}" y2="${b.y}" stroke="rgba(116,157,244,.24)" stroke-width="${Math.min(4,1+Number(e.weight||1)/10)}"/>`;}).join('');
+    const docSvg=docs.map(n=>{const p=positions[n.id];const label=(n.label||'Document').slice(0,31);return `<g class="map-document" data-map-doc="${esc(String(n.id||'').replace(/^doc:/,''))}" tabindex="0" role="button" aria-label="Open ${esc(n.label||'document')} in library"><title>${esc(n.label)} · ${esc(n.domain||'general')} · Select to find in library</title><rect x="${p.x-112}" y="${p.y-12}" width="224" height="25" rx="8" fill="#192b49" stroke="#547dbb"/><text x="${p.x}" y="${p.y+4}" fill="#d9e6ff" font-size="10" text-anchor="middle">${esc(label)}</text></g>`;}).join('');
+    const topicSvg=topics.map(n=>{const p=positions[n.id];return `<g class="map-topic" data-map-topic="${esc(n.id)}" tabindex="0" role="button" aria-label="Show documents connected to topic ${esc(n.label)}"><title>${esc(n.label)} · Select to see related documents</title><rect x="${p.x-67}" y="${p.y-11}" width="134" height="22" rx="10" fill="#173b37" stroke="#4aa88c"/><text x="${p.x}" y="${p.y+4}" fill="#b8efdc" font-size="10" text-anchor="middle">${esc(n.label)}</text></g>`;}).join('');
+    root.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Document topic relationship map"><text x="165" y="16" fill="#7f94b7" font-size="10" text-anchor="middle">DOCUMENTS · SELECT TO FILTER</text><text x="710" y="16" fill="#7f94b7" font-size="10" text-anchor="middle">RECURRING TOPICS</text>${lineSvg}${docSvg}${topicSvg}</svg>`;
+    root.querySelectorAll('[data-map-doc]').forEach(node=>{
+      const open=()=>{const id=node.dataset.mapDoc;const doc=state.documents.find(d=>String(d.id)===id);setView('library');if(doc){$('documentSearch').value=doc.filename;renderDocuments(doc.filename);toast(`Showing ${doc.filename} in your library.`,'success');}};
+      node.addEventListener('click',open);node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+    });
+    root.querySelectorAll('[data-map-topic]').forEach(node=>{
+      const open=()=>{const topicId=node.dataset.mapTopic;const related=new Set(edges.filter(e=>e.target===topicId).map(e=>String(e.source||'').replace(/^doc:/,'')));const names=docs.filter(d=>related.has(String(d.id||'').replace(/^doc:/,''))).map(d=>d.label);toast(names.length?`${node.querySelector('title')?.textContent.split(' · ')[0]} appears in ${names.length} accessible document(s): ${names.slice(0,4).join(', ')}${names.length>4?'…':''}`:'No linked documents were found.','success');};
+      node.addEventListener('click',open);node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+    });
+    $('knowledgeMapNote').textContent=map?.note||'Topic links are computed from indexed document text.';
+  }
+
+  function exportAnalyticsCsv() {
+    const data=state.analyticsData; if(!data){toast('Load analytics before exporting.','error');return;}
+    const rows=[['section','date_or_label','metric','value']];
+    for(const item of (data.daily||[])){rows.push(['daily',item.date,'queries',item.queries||0],['daily',item.date,'successful_uploads',item.uploads||0],['daily',item.date,'failed_uploads',item.failed_uploads||0],['daily',item.date,'average_latency_ms',item.avg_latency_ms||0]);}
+    for(const item of (data.ingestion_by_status||[])) rows.push(['ingestion_status',item.label,'count',item.value]);
+    for(const item of (data.documents_by_domain||[])) rows.push(['documents_by_domain',item.label,'count',item.value]);
+    for(const item of (data.queries_by_domain||[])) rows.push(['queries_by_domain',item.label,'count',item.value]);
+    for(const item of (data.top_cited_documents||[])) rows.push(['top_cited_documents',item.label,'citation_count',item.value]);
+    for(const item of (data.security_actions||[])) rows.push(['security_actions',item.label,'count',item.value]);
+    const csv=rows.map(row=>row.map(value=>{let text=String(value??'');if(/^[=+\-@\t\r]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';}).join(',')).join('\r\n');
+    const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=`docusense-analytics-${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);toast('Analytics CSV exported.','success');
+  }
+
+  async function loadAnalytics() {
+    try {
+      const days=Number($('analyticsPeriod')?.value||30);
+      const [data,map]=await Promise.all([api(`/api/analytics/overview?days=${days}`),api('/api/graph')]);
+      state.analyticsData=data;
+      const k=data.kpis||{};
+      const cards=[['Documents available',fmt(k.documents),'Permission-filtered library'],['Pages indexed',fmt(k.pages),'Pages across accessible documents'],['Chunks indexed',fmt(k.chunks),'Retrieval passages in the library'],['Queries processed',fmt(k.queries),`${data.period_days||days} day reporting window`],['Average latency',k.avg_latency_ms?`${fmt(Math.round(k.avg_latency_ms))} ms`:'—',`P95: ${k.p95_latency_ms?fmt(Math.round(k.p95_latency_ms))+' ms':'not available'}`],['Citation coverage',`${fmt(k.citation_coverage_pct||0)}%`,`${fmt(k.answers_with_citations||0)} answers cited at least one source`],['Documents per answer',fmt(k.avg_documents_per_answer||0),'Mean distinct accessible sources cited'],['Audit events',fmt(k.security_events),'Visible application activity'],['Upload success rate',k.tracked_ingestion_attempts?`${fmt(k.ingestion_success_pct||0)}%`:'—',`${fmt(k.failed_uploads||0)} failed · ${fmt(k.duplicate_uploads||0)} duplicates`]];
+      $('analyticsKpis').innerHTML=cards.map(c=>`<div class="analytics-kpi"><div class="k-label">${esc(c[0])}</div><div class="k-value">${esc(c[1])}</div><div class="k-sub">${esc(c[2])}</div></div>`).join('');
+      $('analyticsScope').textContent=data.scope==='tenant'?'Organisation-level metrics visible to administrators and auditors.':'Personal activity and documents you are authorised to access.';
+      svgLineChart('activityChart',data.daily||[],[{key:'queries',label:'Queries',color:'#77a7ff'},{key:'uploads',label:'Successful uploads',color:'#59d8b0'},{key:'failed_uploads',label:'Failed uploads',color:'#ff828e'}]);
+      svgLineChart('latencyChart',(data.daily||[]).map(r=>({...r,latency:r.avg_latency_ms})),[{key:'latency',label:'Average latency',color:'#b59aff'}]);
+      renderDomainBars('domainChart',data.documents_by_domain||[]);
+      renderDomainBars('indexHealthChart',data.documents_by_status||[]);
+      renderDomainBars('ingestionStatusChart',data.ingestion_by_status||[]);
+      renderDomainBars('storageDomainChart',data.storage_by_domain_mb||[],' MB');
+      renderDomainBars('queriesDomainChart',data.queries_by_domain||[]);
+      renderDomainBars('topCitedChart',data.top_cited_documents||[]);
+      renderSecurityBars(data.security_actions||[]);renderKnowledgeMap(map);
+      const events=data.recent_events||[];
+      $('recentActivity').innerHTML=events.length?events.map(e=>`<div class="activity-row"><div><strong>${esc(String(e.action||'event').replaceAll('.',' · '))}</strong><br><span>${esc(e.resource_type||'system')}</span></div><span>${esc(shortDate(e.created_at))}</span></div>`).join(''):'<div class="empty-chart">No recent events.</div>';
+      const ing=data.recent_ingestions||[];
+      $('recentIngestions').innerHTML=ing.length?ing.map(e=>{const label=String(e.status||'unknown').toUpperCase();const size=(Number(e.file_size_bytes||0)/(1024*1024)).toFixed(2);return `<div class="activity-row"><div><strong>${esc(label)}</strong><br><span>${fmt(e.page_count||0)} pages · ${fmt(e.chunk_count||0)} chunks · ${esc(size)} MB</span></div><span>${esc(shortDate(e.created_at))}</span></div>`;}).join(''):'<div class="empty-chart">No upload attempts recorded yet.</div>';
+    } catch(error) { toast(`Analytics could not be loaded: ${error.message}`,'error'); }
+  }
+  async function loadSessions() {
+    try { state.sessions = await api('/api/sessions') || []; renderSessions(); }
+    catch (error) { toast(`Could not load sessions: ${error.message}`, 'error'); }
+  }
+  function renderSessions() {
+    const grid = $('sessionGrid');
+    if (!state.sessions.length) { grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1">No conversations yet. Start a new conversation to begin.</div>'; return; }
+    grid.innerHTML = state.sessions.map(session => `<button class="session-card ${session.id===state.sessionId?'active':''}" data-session="${esc(session.id)}"><div class="session-title">${esc(session.title || 'Untitled conversation')}</div><div class="session-meta"><span>${esc(shortDate(session.created_at))}</span><span>${session.id===state.sessionId?'Current thread':'Open thread'} →</span></div></button>`).join('');
+  }
+  async function createSession() {
+    const role = $('userRole').value;
+    const title = `Research thread · ${new Date().toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}`;
+    const created = await api('/api/sessions', jsonOptions('POST', {title,role}));
+    if (!created?.session_id) throw new Error('The server did not return a conversation ID.');
+    state.sessionId = created.session_id; state.currentMessages = [];
+    $('currentSessionLabel').textContent = '· New session';
+    renderWelcome(); await loadSessions(); setView('chat');
+  }
+  function renderWelcome() {
+    $('chatContainer').innerHTML = '<div class="welcome-note"><div class="welcome-icon"><i data-lucide="sparkles"></i></div><h3>What would you like to explore?</h3><p>Ask a question about the documents in your active scope. Use the domain selector to focus retrieval, or leave it on Auto domain.</p></div>';
+    $('welcomeHero').classList.remove('hidden'); $('quickPrompts').classList.remove('hidden'); iconRefresh();
+  }
+  function markdownSafe(text, citations=[]) {
+    let safe = esc(text || '');
+    const citationMap = new Map(sourceDetails(citations).map(item => [String(item.citation_id || '').toUpperCase(), item]));
+    safe = safe.replace(/\[(C\d+)\]/gi, (match, id) => citationMap.has(id.toUpperCase())
+      ? `<button class="inline-citation" type="button" data-citation-id="${esc(id.toUpperCase())}" title="Open ${esc(citationMap.get(id.toUpperCase()).source)} · page ${esc(citationMap.get(id.toUpperCase()).page)}">[${esc(id.toUpperCase())}]</button>`
+      : match);
+    safe = safe.replace(/^###\s+(.+)$/gm, '<h3>$1</h3>');
+    safe = safe.replace(/^##\s+(.+)$/gm, '<h3>$1</h3>');
+    safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    safe = safe.replace(/`([^`]+)`/g, '<code>$1</code>');
+    const lines = safe.split('\n'); let out = ''; let inList = false;
+    for (const line of lines) {
+      if (/^\s*[-*]\s+/.test(line)) { if (!inList) { out += '<ul>'; inList = true; } out += `<li>${line.replace(/^\s*[-*]\s+/, '')}</li>`; }
+      else { if (inList) { out += '</ul>'; inList = false; } if (line.trim()) out += `<p>${line}</p>`; }
+    }
+    if (inList) out += '</ul>';
+    return out || '<p></p>';
+  }
+  function sourceDetails(items) {
+    if (!Array.isArray(items)) return [];
+    return items.map(item => typeof item === 'string' ? parseSourceLabel(item) : item).filter(item => item && item.source);
+  }
+  function parseSourceLabel(label) {
+    const match = String(label).match(/^(.*?)\s+-\s+Page\s+(\d+)/i);
+    return match ? {source:match[1],page:Number(match[2])} : null;
+  }
+  function renderSourceButtons(items) {
+    const details = sourceDetails(items);
+    if (!details.length) return '';
+    const documentCount = new Set(details.map(item => item.source)).size;
+    return `<div class="source-list"><span class="source-evidence-label" style="width:100%;margin:4px 0 2px"><i data-lucide="layers"></i> Evidence from ${documentCount} document(s) · ${details.length} passages</span>${details.map((item,index)=>`<button class="source-chip" data-source-index="${index}"><i data-lucide="file-search"></i><b>[${esc(item.citation_id || `S${index+1}`)}]</b> ${esc(item.source)} · p. ${esc(item.page)}</button>`).join('')}</div>`;
+  }
+  function addMessage(role, content, options={}) {
+    if ($('welcomeHero')) $('welcomeHero').classList.add('hidden'); $('quickPrompts').classList.add('hidden');
+    const id = `msg_${Date.now()}_${Math.random().toString(16).slice(2,7)}`;
+    const isUser = role === 'user';
+    const row = document.createElement('div'); row.className = `message-row ${isUser?'user':''}`; row.dataset.messageId = id;
+    const safeContent = isUser ? `<p>${esc(content).replace(/\n/g,'<br>')}</p>` : markdownSafe(content, options.sources || []);
+    const sourceHtml = isUser ? '' : renderSourceButtons(options.sources || []);
+    const toolsHtml = (!isUser && options.saved !== false && content) ? `<div class="answer-tools"><button data-feedback="positive"><i data-lucide="thumbs-up"></i> Helpful</button><button data-feedback="negative"><i data-lucide="thumbs-down"></i> Needs work</button><span style="margin-left:auto">${options.latency ? `${Math.round(options.latency)} ms` : ''}</span></div>` : '';
+    const evidenceHtml = options.evidence ? renderEvidence(options.evidence) : '';
+    row.innerHTML = `<div class="avatar">${isUser?'<i data-lucide="user"></i>':'<i data-lucide="brain-circuit"></i>'}</div><div class="message-body"><div class="message-meta">${isUser?'You':'DocuSense AI'} <span>·</span> ${new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</div><div class="message-bubble" data-content>${safeContent}</div>${sourceHtml}${evidenceHtml}${toolsHtml}</div>`;
+    row.dataset.rawContent = content || '';
+    row.dataset.sources = JSON.stringify(options.sources || []);
+    $('chatContainer').appendChild(row); iconRefresh(); $('chatContainer').scrollTop = $('chatContainer').scrollHeight;
+    return row;
+  }
+  function renderEvidence(evidence) {
+    if (!evidence || typeof evidence !== 'object') return '';
+    const needs = Number(evidence.claims_needing_review || 0); const nums = evidence.unsupported_numeric_tokens || [];
+    const neg = evidence.negation_review || [];
+    const notes = [];
+    if (needs) notes.push(`${needs} claim(s) need a closer evidence review`);
+    if (nums.length) notes.push(`${nums.length} numeric token(s) were not found verbatim in retrieved passages`);
+    if (neg.length) notes.push(`${neg.length} passage(s) contain negation markers`);
+    if (!notes.length) notes.push('No flags were raised by the current heuristic checks. This is not proof of correctness.');
+    return `<div class="evidence-box"><strong>Evidence screening · heuristic</strong><br>${notes.map(esc).join(' · ')}<br><span style="opacity:.76">${esc(evidence.warning || 'Automated screening is not a guarantee that claims are supported.')}</span></div>`;
+  }
+  async function loadSession(id) {
+    state.sessionId = id;
+    try {
+      const data = await api(`/api/sessions/${encodeURIComponent(id)}/messages`);
+      $('chatContainer').innerHTML = '';
+      const messages = data.messages || []; state.currentMessages = messages;
+      if (!messages.length) renderWelcome();
+      else {
+        $('welcomeHero').classList.add('hidden'); $('quickPrompts').classList.add('hidden');
+        for (const message of messages) {
+          const sources = sourceDetails(message.sources || []);
+          addMessage(message.role, message.content, {sources, saved:true});
+        }
+      }
+      const session = state.sessions.find(s => s.id === id);
+      $('currentSessionLabel').textContent = session ? `· ${session.title}` : '· Saved session';
+      $('chatStateLabel').textContent = 'Conversation restored';
+      await loadSessions(); setView('chat');
+    } catch (error) { toast(`Could not open conversation: ${error.message}`, 'error'); }
+  }
+  function parseSSEFrame(frame, onEvent) {
+    const lines = frame.split(/\r?\n/);
+    for (const line of lines) {
+      if (!line.startsWith('data:')) continue;
+      const raw = line.slice(5).trim(); if (!raw) continue;
+      let event;
+      try { event = JSON.parse(raw); }
+      catch (error) { console.warn('Skipping malformed SSE event', error); continue; }
+      // Do not swallow application errors raised by the event handler.
+      onEvent(event);
+    }
+  }
+  async function submitQuery(queryText) {
+    const query = queryText.trim(); if (!query || state.queryBusy) return;
+    if (!state.sessionId) { await createSession(); }
+    state.queryBusy = true; $('sendBtn').disabled = true; $('chatStateLabel').textContent = 'Searching your documents…';
+    addMessage('user', query);
+    const assistantRow = addMessage('assistant', '<span class="typing"><i></i><i></i><i></i></span>', {saved:false});
+    const contentEl = assistantRow.querySelector('[data-content]');
+    let answer = ''; let finalPayload = null; const started = performance.now();
+    try {
+      const selected = selectedDocumentIds();
+      const allSelected = selected.length === state.documents.length;
+      const docIds = allSelected ? [] : selected;
+      const docNames = allSelected ? [] : state.documents.filter(doc => selected.includes(doc.id)).map(doc => doc.filename);
+      const payload = {
+        query, session_id:state.sessionId, top_k:Number(state.topK), temperature:Number(state.temperature),
+        selected_doc_ids:docIds, selected_docs:docNames, domain:$('domainSelect').value, role:$('userRole').value, stream:true
+      };
+      const response = await fetch('/api/query', {method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':CSRF_TOKEN},body:JSON.stringify(payload)});
+      if (response.status === 401) { window.location.assign('/login'); throw new Error('Your session has expired. Please sign in again.'); }
+      if (!response.ok) {
+        let detail = `Query failed (${response.status})`;
+        try { const errorData = await response.json(); detail = errorData.error || detail; } catch (_) {}
+        throw new Error(detail);
+      }
+      if (!response.body) throw new Error('Streaming is not supported by this browser response.');
+      const reader = response.body.getReader(); const decoder = new TextDecoder(); let buffer = '';
+      const handleEvent = (event) => {
+        if (event.error) throw new Error(event.error);
+        if (event.token) { answer += event.token; contentEl.innerHTML = markdownSafe(answer); $('chatContainer').scrollTop = $('chatContainer').scrollHeight; }
+        if (event.done) finalPayload = event;
+      };
+      while (true) {
+        const {value,done} = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value,{stream:true});
+        let boundary;
+        while ((boundary = buffer.search(/\r?\n\r?\n/)) !== -1) {
+          const frame = buffer.slice(0,boundary); const separator = buffer.slice(boundary).match(/^\r?\n\r?\n/)[0];
+          buffer = buffer.slice(boundary + separator.length); parseSSEFrame(frame, handleEvent);
+        }
+      }
+      buffer += decoder.decode(); if (buffer.trim()) parseSSEFrame(buffer, handleEvent);
+      if (!answer && finalPayload?.answer) answer = finalPayload.answer;
+      if (!answer && !finalPayload) throw new Error('The server closed the stream without returning an answer.');
+      const sources = sourceDetails(finalPayload?.citations || finalPayload?.source_details || finalPayload?.sources || []);
+      contentEl.innerHTML = markdownSafe(answer || 'No answer text was returned.', sources);
+      assistantRow.dataset.rawContent = answer; assistantRow.dataset.sources = JSON.stringify(sources);
+      const sourceHtml = renderSourceButtons(sources);
+      if (sourceHtml) assistantRow.querySelector('.message-body').insertAdjacentHTML('beforeend', sourceHtml);
+      const evidenceHtml = renderEvidence(finalPayload?.evidence_check);
+      if (evidenceHtml) assistantRow.querySelector('.message-body').insertAdjacentHTML('beforeend', evidenceHtml);
+      const tools = document.createElement('div'); tools.className = 'answer-tools'; tools.innerHTML = `<button data-feedback="positive"><i data-lucide="thumbs-up"></i> Helpful</button><button data-feedback="negative"><i data-lucide="thumbs-down"></i> Needs work</button><span style="margin-left:auto">${Math.round(finalPayload?.latency_ms ?? (performance.now()-started))} ms</span>`;
+      assistantRow.querySelector('.message-body').appendChild(tools);
+      const latency = finalPayload?.latency_ms ?? (performance.now()-started);
+      $('metricLatency').textContent = `${Math.round(latency)} ms`; $('chatStateLabel').textContent = finalPayload?.intent ? `Retrieved · ${finalPayload.intent.replaceAll('_',' ')}` : 'Answer ready';
+      iconRefresh(); $('chatContainer').scrollTop = $('chatContainer').scrollHeight;
+      await loadSessions(); await loadMetrics();
+    } catch (error) {
+      contentEl.textContent = `I couldn't complete this query. ${error.message}`;
+      $('chatStateLabel').textContent = 'Query could not be completed';
+      toast(error.message, 'error');
+    } finally { state.queryBusy = false; $('sendBtn').disabled = false; }
+  }
+  function renderHighlightedPage(pageText, evidenceText) {
+    const page = String(pageText || ''); const evidence = String(evidenceText || '');
+    if (!page) return `<span class="citation-highlight"><mark>${esc(evidence || 'No extracted page text available.')}</mark></span>`;
+    if (!evidence) return `<span class="citation-highlight">${esc(page)}</span>`;
+    const exactAt = page.indexOf(evidence);
+    if (exactAt >= 0) {
+      return `<span class="citation-highlight">${esc(page.slice(0, exactAt))}<mark>${esc(page.slice(exactAt, exactAt + evidence.length))}</mark>${esc(page.slice(exactAt + evidence.length))}</span>`;
+    }
+    // If OCR/whitespace normalization prevents an exact page-string match, still
+    // show the cited retrieved passage clearly and preserve the wider page context.
+    return `<div class="citation-highlight">${esc(page)}<div class="source-evidence-label" style="margin-top:16px">Exact retrieved passage</div><mark>${esc(evidence)}</mark></div>`;
+  }
+  async function openSource(item) {
+    $('inspectorPane').classList.add('open'); $('inspectorTitle').textContent = item.source || 'Source passage';
+    $('inspectorSubtitle').textContent = `${item.citation_id ? `[${item.citation_id}] · ` : ''}Page ${item.page || '?'} · exact retrieved evidence`;
+    $('inspectorContent').textContent = 'Loading cited passage…'; iconRefresh();
+    try {
+      const params = new URLSearchParams();
+      if (item.chunk_id) params.set('chunk_id', item.chunk_id);
+      else { params.set('source', item.source || ''); params.set('page', String(item.page || 1)); if (item.document_id) params.set('document_id', item.document_id); }
+      const data = await api(`/api/source-chunk?${params.toString()}`);
+      $('inspectorContent').innerHTML = `<div class="source-meta-line">${esc(data.source || item.source)} · Page ${esc(data.page || item.page)}${data.version ? ` · ${esc(data.version)}` : ''}</div><div class="source-evidence-label"><i data-lucide="scan-search"></i> Highlighted supporting passage</div>${renderHighlightedPage(data.excerpt || data.page_text || '', data.highlight || data.evidence_text || item.text || '')}`;
+      iconRefresh();
+    } catch (error) { $('inspectorContent').textContent = error.message; }
+  }
+
+  const MAX_CLIENT_FILE_BYTES = 25 * 1024 * 1024;
+  const MAX_CLIENT_BATCH_BYTES = 100 * 1024 * 1024;
+  const MAX_CLIENT_BATCH_FILES = 10;
+  function addComposerFiles(fileList) {
+    const incoming = Array.from(fileList || []);
+    if (!incoming.length) return;
+    const existing = new Set(state.selectedFiles.map(file => `${file.name}:${file.size}:${file.lastModified}`));
+    for (const file of incoming) {
+      const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+      if (!isPdf) { toast(`${file.name}: only PDF documents are supported.`, 'error'); continue; }
+      if (file.size > MAX_CLIENT_FILE_BYTES) { toast(`${file.name}: exceeds the 25 MB per-file limit.`, 'error'); continue; }
+      if (file.size <= 0) { toast(`${file.name}: this file is empty.`, 'error'); continue; }
+      const key = `${file.name}:${file.size}:${file.lastModified}`;
+      if (existing.has(key)) continue;
+      if (state.selectedFiles.length >= MAX_CLIENT_BATCH_FILES) { toast(`You can attach up to ${MAX_CLIENT_BATCH_FILES} PDFs at once.`, 'error'); break; }
+      const currentBatchBytes = state.selectedFiles.reduce((total, item) => total + item.size, 0);
+      if (currentBatchBytes + file.size > MAX_CLIENT_BATCH_BYTES) { toast('The combined upload limit is 100 MB per batch.', 'error'); continue; }
+      state.selectedFiles.push(file); existing.add(key);
+    }
+    renderComposerAttachments();
+  }
+  function renderComposerAttachments() {
+    const wrap = $('composerAttachments'); const chips = $('attachmentChips');
+    if (!state.selectedFiles.length) {
+      wrap.classList.add('hidden'); chips.innerHTML = ''; $('attachmentCount').textContent = '0 documents selected'; return;
+    }
+    wrap.classList.remove('hidden');
+    $('attachmentCount').textContent = `${state.selectedFiles.length} PDF${state.selectedFiles.length === 1 ? '' : 's'} ready to upload`;
+    chips.innerHTML = state.selectedFiles.map((file, index) => `
+      <div class="attachment-chip" title="${esc(file.name)}">
+        <i data-lucide="file-pdf"></i><span class="attachment-chip-name">${esc(file.name)}</span>
+        <span class="attachment-chip-size">${esc(fmtBytes(file.size))}</span>
+        <button type="button" class="attachment-remove" data-remove-attachment="${index}" aria-label="Remove ${esc(file.name)}" title="Remove file"><i data-lucide="x"></i></button>
+      </div>`).join('');
+    iconRefresh();
+  }
+  async function uploadFiles(files, source='composer') {
+    const queue = Array.from(files || []);
+    if (!queue.length) return {uploaded_count:0, already_indexed_count:0, failed_count:0, results:[]};
+    if (state.uploadBusy) throw new Error('A document upload is already in progress.');
+    if (queue.length > MAX_CLIENT_BATCH_FILES) throw new Error(`A batch can contain up to ${MAX_CLIENT_BATCH_FILES} PDFs.`);
+    let combinedBytes = 0;
+    for (const file of queue) {
+      const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+      if (!isPdf) throw new Error(`${file.name}: only PDF documents are supported.`);
+      if (file.size > MAX_CLIENT_FILE_BYTES) throw new Error(`${file.name}: exceeds the ${Math.round(MAX_CLIENT_FILE_BYTES / 1024 / 1024)} MB per-file limit.`);
+      combinedBytes += file.size;
+    }
+    if (combinedBytes > MAX_CLIENT_BATCH_BYTES) throw new Error(`The combined upload limit is ${Math.round(MAX_CLIENT_BATCH_BYTES / 1024 / 1024)} MB per batch.`);
+    const form = new FormData();
+    queue.forEach(file => form.append('files', file, file.name));
+    const selectedDomain = $('domainSelect').value;
+    form.append('domain', selectedDomain === 'auto' ? $('uploadDomain').value : selectedDomain);
+    form.append('document_type', $('documentType').value);
+    form.append('version', $('documentVersion').value.trim());
+    form.append('access_level', 'Tenant');
+    state.uploadBusy = true;
+    $('uploadProgress').classList.remove('hidden');
+    $('browseFilesBtn').disabled = true; $('headingUploadBtn').disabled = true; $('addFilesBtn').disabled = true;
+    $('sendBtn').disabled = true;
+    $('composerUploadStatus').classList.remove('error','success');
+    $('composerUploadStatus').textContent = `Uploading ${queue.length} document${queue.length === 1 ? '' : 's'} and building searchable indexes…`;
+    try {
+      const result = await api('/api/upload/batch', {method:'POST', body:form});
+      const results = Array.isArray(result.results) ? result.results : [];
+      const accepted = results.filter(item => item.status === 'success' || item.status === 'already_indexed');
+      const failures = results.filter(item => item.status === 'error');
+      const uploadedCount = Number(result.uploaded_count || 0);
+      const duplicateCount = Number(result.already_indexed_count || 0);
+      if (source === 'composer' && accepted.length) {
+        const acceptedIndexes = new Set(accepted.map(item => Number(item.index)));
+        // Keep failed files in the attachment tray so users can retry or remove them.
+        state.selectedFiles = state.selectedFiles.filter((_file, index) => !acceptedIndexes.has(index));
+        renderComposerAttachments();
+      }
+      if (source === 'library') { $('fileInput').value = ''; $('uploadSelection').textContent = failures.length ? `${failures.length} file(s) need attention. Re-select to retry.` : 'No file selected'; }
+      if (uploadedCount || duplicateCount) {
+        const summary = `${uploadedCount} uploaded${duplicateCount ? ` · ${duplicateCount} already in library` : ''}`;
+        toast(summary, 'success');
+      }
+      if (failures.length) {
+        const firstErrors = failures.slice(0,2).map(item => `${item.filename}: ${item.error}`).join(' · ');
+        toast(`${failures.length} file${failures.length === 1 ? '' : 's'} could not be indexed. ${firstErrors}`, 'error');
+        $('composerUploadStatus').classList.add('error');
+        $('composerUploadStatus').textContent = `${uploadedCount + duplicateCount} ready · ${failures.length} failed. Failed files remain attached.`;
+      } else {
+        $('composerUploadStatus').classList.add('success');
+        $('composerUploadStatus').textContent = `${uploadedCount + duplicateCount} document${uploadedCount + duplicateCount === 1 ? '' : 's'} ready in your knowledge base.`;
+      }
+      await Promise.all([loadDocuments(), loadMetrics()]);
+      if (source === 'library') setView('library');
+      $('documentVersion').value = '';
+      return result;
+    } catch (error) {
+      $('composerUploadStatus').classList.add('error');
+      $('composerUploadStatus').textContent = `Upload could not be completed: ${error.message}`;
+      throw error;
+    } finally {
+      state.uploadBusy = false; $('uploadProgress').classList.add('hidden');
+      $('browseFilesBtn').disabled = false; $('headingUploadBtn').disabled = false; $('addFilesBtn').disabled = false;
+      if (!state.queryBusy) $('sendBtn').disabled = false;
+    }
+  }
+  async function handleComposerSubmit() {
+    const query = $('queryInput').value.trim();
+    const attachments = [...state.selectedFiles];
+    if (!query && !attachments.length) return;
+    if (state.queryBusy || state.uploadBusy) return;
+    $('sendBtn').disabled = true;
+    try {
+      if (attachments.length) {
+        await uploadFiles(attachments, 'composer');
+      }
+      $('queryInput').value = ''; autoSizeInput();
+      if (query) await submitQuery(query);
+      else if (attachments.length) toast('Your documents are now available in the knowledge library.', 'success');
+    } catch (error) {
+      toast(`Could not finish this action: ${error.message}`, 'error');
+    } finally {
+      if (!state.queryBusy && !state.uploadBusy) $('sendBtn').disabled = false;
+    }
+  }
+  async function deleteDocument(id) {
+    const doc = state.documents.find(d => d.id === id); if (!doc) return;
+    if (!confirm(`Remove “${doc.filename}” and its indexed passages? This cannot be undone.`)) return;
+    try { await api(`/api/documents/${encodeURIComponent(id)}`,{method:'DELETE'}); toast('Document removed from the knowledge base.','success'); await Promise.all([loadDocuments(),loadMetrics()]); }
+    catch (error) { toast(`Could not remove document: ${error.message}`,'error'); }
+  }
+  function openSummary(key, fallback) { const summary = state.summaries[key] || state.summaries[fallback] || 'No briefing is available for this document.'; $('summaryContent').textContent = summary; $('summaryModal').classList.add('open'); }
+  async function openGraph() {
+    $('graphModal').classList.add('open'); $('graphContent').textContent = 'Loading extracted relationships…';
+    try {
+      const graph = await api('/api/graph');
+      const nodes=graph.nodes||[];
+      if (!nodes.length) $('graphContent').innerHTML = '<div class="empty-state"><i data-lucide="network"></i><br>No connected document topics are available yet.</div>';
+      else $('graphContent').innerHTML = `<p>${esc(graph.documents_included||0)} documents · ${esc(graph.topics||0)} recurring topics</p>`+nodes.slice(0,80).map(n=>`<div class="graph-item"><strong>${esc(n.label)}</strong> <span>— ${esc(n.type)} —</span> <span>${esc(n.domain||'')}</span></div>`).join('')+`<p>${esc(graph.note||'')}</p>`;
+      iconRefresh();
+    } catch (error) { $('graphContent').textContent = error.message; }
+  }
+  async function exportSession() {
+    if (!state.sessionId) { toast('There is no active conversation to export.'); return; }
+    try {
+      const data = await api(`/api/export/${encodeURIComponent(state.sessionId)}`);
+      const blob = new Blob([data.markdown || ''],{type:'text/markdown;charset=utf-8'}); const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download=`DocuSense_${state.sessionId}.md`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      toast('Conversation report exported.','success');
+    } catch (error) { toast(`Export failed: ${error.message}`,'error'); }
+  }
+  async function submitFeedback(button, rating) {
+    const row = button.closest('.message-row'); const content = row?.dataset.rawContent || '';
+    if (!content || !state.sessionId) return;
+    try {
+      await api('/api/feedback',jsonOptions('POST',{session_id:state.sessionId,message_content:content,rating}));
+      const group = button.parentElement; group.querySelectorAll('button[data-feedback]').forEach(btn=>btn.classList.remove('selected-positive','selected-negative'));
+      button.classList.add(rating==='positive'?'selected-positive':'selected-negative');
+      toast('Thanks — your feedback was saved.','success');
+    } catch (error) { toast(`Feedback could not be saved: ${error.message}`,'error'); }
+  }
+  function toggleVoice() {
+    if (!VOICE_ENABLED) { toast('Voice input is disabled by the administrator for this protected workspace.','error'); return; }
+    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Recognition) { toast('Voice input is not supported in this browser. Try a recent version of Chrome or Edge.','error'); return; }
+    if (state.voiceRecognition) { state.voiceRecognition.stop(); state.voiceRecognition = null; $('micBtn').style.color=''; return; }
+    const recognition = new Recognition(); recognition.lang='en-US'; recognition.interimResults=true; recognition.continuous=false;
+    state.voiceRecognition = recognition; $('micBtn').style.color='#8fb2ff'; $('queryInput').placeholder='Listening… speak your question';
+    recognition.onresult = (event) => { let text=''; for (let i=0;i<event.results.length;i++) text += event.results[i][0].transcript; $('queryInput').value=text; autoSizeInput(); };
+    recognition.onerror = () => toast('Voice input ended. You can edit the recognized text before sending.','');
+    recognition.onend = () => { state.voiceRecognition=null; $('micBtn').style.color=''; $('queryInput').placeholder='Ask a question about your documents…'; $('queryInput').focus(); };
+    try { recognition.start(); } catch (error) { toast(error.message,'error'); state.voiceRecognition=null; }
+  }
+  function autoSizeInput() { const input=$('queryInput'); input.style.height='auto'; input.style.height=`${Math.min(input.scrollHeight,110)}px`; }
+  async function checkHealth() {
+    try { await api('/health'); $('apiStatus').classList.remove('offline'); $('apiStatus').innerHTML='<span class="pulse-dot"></span> System online'; $('sidebarStatus').textContent='Local API connected'; }
+    catch (_) { $('apiStatus').classList.add('offline'); $('apiStatus').textContent='API unavailable'; $('sidebarStatus').textContent='Could not reach local API'; }
+  }
+  async function loadAdminUsers() {
+    if (CURRENT_USER.role !== 'admin' || !$('adminUserList')) return;
+    const data = await api('/api/admin/users');
+    $('adminUserList').innerHTML = (data.users || []).map(user => `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)"><span><strong>${esc(user.email)}</strong><br><span style="color:#7587a5">${esc(user.role.replaceAll('_',' '))} · ${user.is_active ? 'Active' : 'Disabled'} · MFA ${user.mfa_enabled ? 'on' : 'off'}</span></span><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" data-user-revoke="${esc(user.id)}">Revoke sessions</button>${user.mfa_enabled?`<button class="btn" data-user-mfa-reset="${esc(user.id)}">Reset MFA</button>`:''}<button class="btn" data-user-toggle="${esc(user.id)}" data-active="${user.is_active ? '1' : '0'}">${user.is_active ? 'Disable' : 'Enable'}</button></span></div>`).join('') || 'No organisation users yet.';
+  }
+  async function loadAuditEvents() {
+    if (!['admin','auditor'].includes(CURRENT_USER.role) || !$('auditEventList')) return;
+    const data = await api('/api/audit');
+    $('auditEventList').innerHTML = (data.events || []).slice(0,80).map(event => `<div style="padding:7px 0;border-top:1px solid var(--line)"><strong>${esc(event.action)}</strong> · ${esc(event.resource_type || 'system')} ${esc(event.resource_id || '')}<br><span style="color:#7284a3">${esc(event.created_at)} · ${esc(event.ip_address || 'unknown IP')}</span></div>`).join('') || 'No audit events recorded yet.';
+  }
+
+  async function init() {
+    iconRefresh(); renderComposerAttachments();
+    $('voiceSupport').textContent = !VOICE_ENABLED ? 'Disabled by administrator for privacy' : ((window.SpeechRecognition || window.webkitSpeechRecognition) ? 'Available in this browser' : 'Not supported in this browser');
+    if (!VOICE_ENABLED) { $('micBtn').disabled=true; $('micBtn').title='Voice input disabled for privacy'; $('micBtn').setAttribute('aria-disabled','true'); }
+    $('topKVal').textContent=state.topK; $('tempVal').textContent=state.temperature.toFixed(1);
+    await checkHealth(); await Promise.all([loadDocuments(),loadMetrics(),loadSessions()]);
+    if (CURRENT_USER.role === 'admin') { await Promise.all([loadAdminUsers().catch(err=>toast(err.message,'error')), loadAuditEvents().catch(err=>toast(err.message,'error'))]); }
+    else if (CURRENT_USER.role === 'auditor') { await loadAuditEvents().catch(err=>toast(err.message,'error')); }
+    if (state.sessions.length) await loadSession(state.sessions[0].id);
+    else await createSession();
+  }
+
+  // Navigation and global actions
+  document.querySelectorAll('.nav-btn').forEach(btn=>btn.addEventListener('click',()=>setView(btn.dataset.view)));
+  $('newChatBtn').addEventListener('click',()=>createSession().catch(e=>toast(e.message,'error')));
+  if ($('adminUserForm')) $('adminUserForm').addEventListener('submit',async e=>{e.preventDefault();try{await api('/api/admin/users',jsonOptions('POST',{email:$('newUserEmail').value,password:$('newUserPassword').value,role:$('newUserRole').value}));$('newUserPassword').value='';toast('Account created successfully.','success');await loadAdminUsers();}catch(err){toast(err.message,'error');}});
+  if ($('enableMfaBtn')) $('enableMfaBtn').addEventListener('click',async()=>{try{const data=await api('/api/auth/mfa/setup',{method:'POST',body:JSON.stringify({})});$('mfaSetupInfo').style.display='block';$('mfaSetupInfo').textContent=`Add this account in your authenticator app. Secret: ${data.secret}. Provisioning URI: ${data.provisioning_uri}`;$('mfaConfirmRow').style.display='flex';toast('Authenticator setup started.','success');}catch(err){toast(err.message,'error');}});
+  if ($('confirmMfaBtn')) $('confirmMfaBtn').addEventListener('click',async()=>{try{const r=await api('/api/auth/mfa/confirm',jsonOptions('POST',{code:$('mfaConfirmCode').value}));$('mfaRecoveryCodes').value=(r.recovery_codes||[]).join('\n');$('mfaRecoveryPanel').style.display='block';$('mfaRecoveryRegenerateRow').style.display='flex';$('mfaSetupInfo').textContent='MFA enabled successfully.';toast('MFA enabled. Save your recovery codes now.','success');}catch(err){toast(err.message,'error');}});
+  if ($('copyMfaRecoveryCodesBtn')) $('copyMfaRecoveryCodesBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('mfaRecoveryCodes').value);toast('Recovery codes copied. Store them securely.','success');}catch(err){$('mfaRecoveryCodes').focus();$('mfaRecoveryCodes').select();toast('Select and copy the displayed recovery codes.','warning');}});
+  if ($('mfaRecoverySavedBtn')) $('mfaRecoverySavedBtn').addEventListener('click',()=>{$('mfaRecoveryPanel').style.display='none';toast('Recovery codes panel closed. Regenerate a new set if you lose them.','success');});
+  if ($('regenerateMfaRecoveryCodesBtn')) $('regenerateMfaRecoveryCodesBtn').addEventListener('click',async()=>{try{const r=await api('/api/auth/mfa/recovery-codes',jsonOptions('POST',{code:$('mfaRecoveryCurrentCode').value}));$('mfaRecoveryCodes').value=(r.recovery_codes||[]).join('\n');$('mfaRecoveryPanel').style.display='block';toast('New codes generated; previous codes were invalidated.','success');}catch(err){toast(err.message,'error');}});
+  if ($('adminUserList')) $('adminUserList').addEventListener('click',async e=>{const revoke=e.target.closest('[data-user-revoke]');const toggle=e.target.closest('[data-user-toggle]');const mfaReset=e.target.closest('[data-user-mfa-reset]');try{if(revoke){const result=await api(`/api/admin/users/${encodeURIComponent(revoke.dataset.userRevoke)}/revoke-sessions`,jsonOptions('POST',{}));toast(`${result.revoked_count} session(s) revoked.`,'success');}else if(mfaReset){if(!confirm('Reset this user’s authenticator? They will need to enroll MFA again.'))return;const result=await api(`/api/admin/users/${encodeURIComponent(mfaReset.dataset.userMfaReset)}/mfa-reset`,jsonOptions('POST',{}));toast(result.message,'success');await loadAdminUsers();}else if(toggle){await api(`/api/admin/users/${encodeURIComponent(toggle.dataset.userToggle)}/status`,jsonOptions('PATCH',{is_active:toggle.dataset.active!=='1'}));await loadAdminUsers();toast('Account status updated.','success');}}catch(err){toast(err.message,'error');}});
+  if ($('passwordChangeForm')) $('passwordChangeForm').addEventListener('submit',async e=>{e.preventDefault();try{const result=await api('/api/auth/password/change',jsonOptions('POST',{current_password:$('currentPassword').value,new_password:$('newPassword').value}));toast(result.message,'success');window.location.assign('/login');}catch(err){toast(err.message,'error');}});
+  if ($('refreshAuditBtn')) $('refreshAuditBtn').addEventListener('click',()=>loadAuditEvents().catch(e=>toast(e.message,'error')));
+  $('logoutBtn').addEventListener('click',async()=>{try{await api('/api/auth/logout',{method:'POST'});}finally{window.location.assign('/login');}});
+  $('historyNewBtn').addEventListener('click',()=>createSession().catch(e=>toast(e.message,'error')));
+  if($('analyticsRefreshBtn')) $('analyticsRefreshBtn').addEventListener('click',loadAnalytics);
+  if($('analyticsExportBtn')) $('analyticsExportBtn').addEventListener('click',exportAnalyticsCsv);
+  if($('analyticsPeriod')) $('analyticsPeriod').addEventListener('change',loadAnalytics);
+  if($('verifyAuditBtn')) $('verifyAuditBtn').addEventListener('click',async()=>{try{const r=await api('/api/analytics/audit/verify');toast(r.valid?`Audit chain valid · ${r.checked_events} events checked.`:`Audit chain verification failed at sequence ${r.failed_sequence}.` ,r.valid?'success':'error');}catch(e){toast(`Audit verification failed: ${e.message}`,'error');}});
+  if($('opsHealthBtn')) $('opsHealthBtn').addEventListener('click',async()=>{try{const r=await api('/api/admin/ops/health');const lines=Object.entries(r.infrastructure||{}).map(([k,v])=>`${k}: ${v}`).join('\n');toast(`System ${r.status}\n${lines}`,r.status==='ready'?'success':'error');}catch(e){toast(`System health check failed: ${e.message}`,'error');}});
+  $('mobileMenuBtn').addEventListener('click',()=>$('sidebar').classList.toggle('mobile-open'));
+  $('refreshDocsBtn').addEventListener('click',loadDocuments); $('libraryRefreshBtn').addEventListener('click',loadDocuments); $('refreshMetricsBtn').addEventListener('click',()=>Promise.all([loadMetrics(),loadDocuments(),state.currentView==='analytics'?loadAnalytics():Promise.resolve()]));
+  $('headingUploadBtn').addEventListener('click',()=>setView('library'));
+  $('graphBtn').addEventListener('click',openGraph); $('exportBtn').addEventListener('click',exportSession); $('closeInspectorBtn').addEventListener('click',()=>$('inspectorPane').classList.remove('open'));
+  $('browseFilesBtn').addEventListener('click',()=>$('fileInput').click());
+  $('fileInput').addEventListener('change',async e=>{
+    const files=Array.from(e.target.files || []); if(!files.length)return;
+    $('uploadSelection').textContent=`Selected ${files.length} PDF${files.length===1?'':'s'} · ${files.map(file=>file.name).join(', ')}`;
+    try { await uploadFiles(files,'library'); }
+    catch(error) { toast(`Upload failed: ${error.message}`,'error'); }
+  });
+  $('uploadPanel').addEventListener('dragover',e=>{e.preventDefault();$('uploadPanel').classList.add('dragover');});
+  $('uploadPanel').addEventListener('dragleave',()=> $('uploadPanel').classList.remove('dragover'));
+  $('uploadPanel').addEventListener('drop',async e=>{e.preventDefault();$('uploadPanel').classList.remove('dragover');try{await uploadFiles(Array.from(e.dataTransfer.files||[]),'library');}catch(error){toast(`Upload failed: ${error.message}`,'error');}});
+  $('documentSearch').addEventListener('input',e=>renderDocuments(e.target.value));
+  $('documentType').addEventListener('change',()=>{});
+  $('uploadDomain').addEventListener('change',e=>{const types=$('documentType'); if(e.target.value==='finance' && types.value==='other') types.value='annual_report'; if(e.target.value==='healthcare' && types.value==='other') types.value='clinical_guideline';});
+  $('topKSlider').addEventListener('input',e=>{state.topK=Number(e.target.value);$('topKVal').textContent=state.topK;});
+  $('tempSlider').addEventListener('input',e=>{state.temperature=Number(e.target.value);$('tempVal').textContent=state.temperature.toFixed(1);});
+  $('queryForm').addEventListener('submit',e=>{e.preventDefault();handleComposerSubmit();});
+  $('queryInput').addEventListener('input',autoSizeInput);
+  $('queryInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('queryForm').requestSubmit();}});
+  $('addFilesBtn').addEventListener('click',()=>$('composerFileInput').click());
+  $('composerFileInput').addEventListener('change',e=>{addComposerFiles(e.target.files);e.target.value='';});
+  $('attachmentChips').addEventListener('click',e=>{const button=e.target.closest('[data-remove-attachment]');if(!button)return;state.selectedFiles.splice(Number(button.dataset.removeAttachment),1);renderComposerAttachments();});
+  $('clearAttachmentsBtn').addEventListener('click',()=>{state.selectedFiles=[];renderComposerAttachments();});
+  $('queryForm').addEventListener('dragover',e=>{if(e.dataTransfer?.types?.includes('Files')){e.preventDefault();$('queryForm').classList.add('dragover');}});
+  $('queryForm').addEventListener('dragleave',e=>{if(!e.relatedTarget || !$('queryForm').contains(e.relatedTarget))$('queryForm').classList.remove('dragover');});
+  $('queryForm').addEventListener('drop',e=>{if(!e.dataTransfer?.files?.length)return;e.preventDefault();$('queryForm').classList.remove('dragover');addComposerFiles(e.dataTransfer.files);});
+  $('micBtn').addEventListener('click',toggleVoice);
+  document.querySelectorAll('[data-prompt]').forEach(btn=>btn.addEventListener('click',()=>{$('queryInput').value=btn.dataset.prompt;autoSizeInput();$('queryInput').focus();}));
+  $('chatContainer').addEventListener('click',e=>{
+    const citationBtn=e.target.closest('[data-citation-id]'); if(citationBtn){const row=citationBtn.closest('.message-row');const items=sourceDetails(JSON.parse(row?.dataset.sources||'[]'));const item=items.find(x=>String(x.citation_id||'').toUpperCase()===citationBtn.dataset.citationId);if(item)openSource(item);return;}
+    const sourceBtn=e.target.closest('[data-source-index]'); if(sourceBtn){const row=sourceBtn.closest('.message-row');const items=sourceDetails(JSON.parse(row.dataset.sources||'[]'));const item=items[Number(sourceBtn.dataset.sourceIndex)];if(item)openSource(item);return;}
+    const feedback=e.target.closest('[data-feedback]'); if(feedback)submitFeedback(feedback,feedback.dataset.feedback);
+  });
+  $('documentGrid').addEventListener('click',e=>{
+    const summary=e.target.closest('[data-summary]'); if(summary){openSummary(summary.dataset.summary,summary.dataset.fallbackSummary);return;}
+    const del=e.target.closest('[data-delete-doc]'); if(del)deleteDocument(del.dataset.deleteDoc);
+  });
+  $('sessionGrid').addEventListener('click',e=>{const card=e.target.closest('[data-session]');if(card)loadSession(card.dataset.session);});
+  $('graphContent').addEventListener('click',()=>{});
+  document.querySelectorAll('[data-close]').forEach(btn=>btn.addEventListener('click',()=>$(btn.dataset.close).classList.remove('open')));
+  document.querySelectorAll('.overlay').forEach(overlay=>overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.classList.remove('open');}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.overlay.open').forEach(el=>el.classList.remove('open'));$('inspectorPane').classList.remove('open');$('sidebar').classList.remove('mobile-open');}});
+
+  // Defensive UI controls: deter casual copying/printing and hide the workspace when focus is lost.
+  document.body.classList.add('secure-view');
+  const shield = $('privacyShield');
+  let shieldTimer = null;
+  function showPrivacyShield() { shield?.classList.add('visible'); }
+  function hidePrivacyShield() { shield?.classList.remove('visible'); }
+  window.addEventListener('blur', showPrivacyShield);
+  window.addEventListener('focus', hidePrivacyShield);
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) showPrivacyShield(); else hidePrivacyShield(); });
+  document.addEventListener('keydown', e=>{
+    const k=(e.key||'').toLowerCase();
+    const mod=e.ctrlKey||e.metaKey;
+    const devtools=e.key==='F12'||(mod&&e.shiftKey&&['i','j','c'].includes(k))||(e.metaKey&&e.altKey&&['i','j','c'].includes(k));
+    const browserShortcuts=(mod&&['p','s','u'].includes(k)) || (mod&&e.shiftKey&&['s','3','4','5'].includes(k));
+    const osCaptureShortcut=(e.metaKey&&e.shiftKey&&['3','4','5'].includes(k)) || (e.metaKey&&e.shiftKey&&k==='s');
+    const protectedShortcut=browserShortcuts||osCaptureShortcut||devtools;
+    if (['printscreen','prtsc','prtscn','print'].includes(k)||e.code==='PrintScreen') { e.preventDefault(); e.stopPropagation(); showPrivacyShield(); clearTimeout(shieldTimer); shieldTimer=setTimeout(()=>{ if(document.hasFocus()&&!document.hidden)hidePrivacyShield(); },1800); return; }
+    if (protectedShortcut) { e.preventDefault(); e.stopPropagation(); toast('This shortcut is blocked in the protected workspace where the browser allows it.','error'); }
+  },true);
+  document.addEventListener('contextmenu',e=>{e.preventDefault();},true);
+  document.addEventListener('copy',e=>{ if(!e.target.closest('input,textarea,[contenteditable="true"]'))e.preventDefault(); },true);
+  document.addEventListener('cut',e=>{ if(!e.target.closest('input,textarea,[contenteditable="true"]'))e.preventDefault(); },true);
+  document.addEventListener('dragstart',e=>{ if(e.target.closest('.message-row,.inspector,.document-card'))e.preventDefault(); },true);
+  window.addEventListener('beforeprint',e=>{e.preventDefault();});
+  init().catch(error=>{console.error(error);toast(`Initialization error: ${error.message}`,'error');});
+})();
+</script>
+</body>
+</html>
