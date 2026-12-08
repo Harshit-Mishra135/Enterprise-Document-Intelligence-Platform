@@ -1,0 +1,141 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      APP_ENV: production
+      PG_POOL_MIN: "2"
+      PG_POOL_MAX: "8"
+      CLAMD_HOST: clamav
+      CLAMD_PORT: "3310"
+      TRUSTED_HOSTS: ${DOCUSENSE_DOMAIN}
+      TRUST_PROXY: "true"
+      HOST: 0.0.0.0
+      PORT: "8000"
+      REQUIRE_MFA: "true"
+      REQUIRE_MALWARE_SCAN: "true"
+      ENABLE_CLAMAV: "true"
+      FLASK_DEBUG: "false"
+      CHROMA_VOLUME_ENCRYPTED: ${CHROMA_VOLUME_ENCRYPTED:?Set true only after verifying the backing volume is encrypted}
+      PERSISTENT_VOLUMES_ENCRYPTED: ${PERSISTENT_VOLUMES_ENCRYPTED:?Set true only after verifying all persistent volumes are encrypted}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/ready"]
+      interval: 30s
+      timeout: 8s
+      retries: 5
+      start_period: 180s
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      clamav: {condition: service_healthy}
+    volumes:
+      - ./secure-volumes/uploads:/app/uploads
+      - ./secure-volumes/chroma_db:/app/chroma_db
+      - ./backups:/app/backups
+    read_only: true
+    tmpfs:
+      - /tmp:size=1g,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    networks: [private]
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-docusense}
+      POSTGRES_USER: ${POSTGRES_USER:-docusense}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [private]
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["sh", "-c", "exec redis-server --appendonly yes --requirepass \"$$(cat /run/secrets/redis_password)\""]
+    secrets: [redis_password]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$(cat /run/secrets/redis_password)\" redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [private]
+
+  clamav:
+    image: clamav/clamav:stable
+    restart: unless-stopped
+    expose: ["3310"]
+    healthcheck:
+      test: ["CMD", "clamdscan", "--ping=1"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 5m
+    volumes:
+      - clamav_db:/var/lib/clamav
+    networks: [private]
+
+  ops-scheduler:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      APP_ENV: production
+    command: ["python", "ops_scheduler.py"]
+    depends_on:
+      app: {condition: service_healthy}
+    volumes:
+      - ./secure-volumes/uploads:/app/uploads:ro
+      - ./secure-volumes/chroma_db:/app/chroma_db:ro
+      - ./backups:/app/backups
+    read_only: true
+    tmpfs:
+      - /tmp:size=1g,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    networks: [private]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOCUSENSE_DOMAIN: ${DOCUSENSE_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app: {condition: service_healthy}
+    networks: [private]
+
+secrets:
+  postgres_password:
+    file: ./secrets/postgres_password.txt
+  redis_password:
+    file: ./secrets/redis_password.txt
+
+volumes:
+  postgres_data:
+  redis_data:
+  clamav_db:
+  caddy_data:
+  caddy_config:
+
+networks:
+  private: {}
